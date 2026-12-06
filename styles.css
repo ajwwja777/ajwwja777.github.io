@@ -1076,6 +1076,14 @@ section[id] {
   gap: 6px 14px;
 }
 
+.service-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
 .service-badge {
   display: inline-flex;
   align-items: center;
@@ -1091,11 +1099,6 @@ section[id] {
   letter-spacing: 0.01em;
   white-space: nowrap;
   margin-top: 1px;
-}
-
-.service-badge-accent {
-  background: rgba(23, 114, 208, 0.10);
-  color: var(--link);
 }
 
 .service-info {
@@ -1135,12 +1138,12 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-left: 8px;
+  margin-left: 0;
   padding: 0;
   border: 0;
   background: none;
   color: var(--link);
-  font: 600 13.5px/1.2 "Titillium Web", Verdana, Helvetica, sans-serif;
+  font: 600 12.5px/1.2 "Titillium Web", Verdana, Helvetica, sans-serif;
   cursor: pointer;
   white-space: nowrap;
   vertical-align: baseline;
@@ -1407,9 +1410,16 @@ section[id] {
     gap: 6px 10px;
   }
 
+  .service-lead {
+    flex-direction: row;
+    width: auto;
+    gap: 10px;
+    order: 1;
+  }
+
   .service-badge {
     width: auto;
-    order: 1;
+    margin-top: 0;
   }
 
   .service-year {
