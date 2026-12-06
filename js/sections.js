@@ -31,6 +31,8 @@
     var sections = $$(".page-section[id]");
     var heroHeading = $(".page-heading");
     var topnavBrand = $(".topnav-brand");
+    var lockedNavId = null;
+    var lockTimer = null;
 
     function updateStickyState() {
       topnavH = syncTopnavHeight();
@@ -51,6 +53,12 @@
       });
 
       if (sections.length && navLinks.length) {
+        if (lockedNavId) {
+          navLinks.forEach(function (a) {
+            a.classList.toggle("is-active", a.getAttribute("href") === "#" + lockedNavId);
+          });
+          return;
+        }
         var current = sections[0];
         var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
         if (atBottom) {
@@ -101,6 +109,11 @@
         var target = document.getElementById(id);
         if (!target) return;
         ev.preventDefault();
+        lockedNavId = id;
+        window.clearTimeout(lockTimer);
+        lockTimer = window.setTimeout(function () {
+          lockedNavId = null;
+        }, 750);
         var h = syncTopnavHeight();
         var y = (id === "bio" && anchor.closest(".topnav-links"))
           ? 0
@@ -256,10 +269,8 @@
         state.mode = collapsing ? "selected" : "all";
         applyFilter({ fromUser: true });
         if (collapsing) {
-          var delta = toggleBtn.getBoundingClientRect().top - prevTop;
-          if (Math.abs(delta) > 1) {
-            window.scrollBy({ top: delta, behavior: "auto" });
-          }
+          var nextY = Math.max(0, window.scrollY + toggleBtn.getBoundingClientRect().top - prevTop);
+          window.scrollTo({ top: nextY, behavior: "instant" });
         }
       });
     }
