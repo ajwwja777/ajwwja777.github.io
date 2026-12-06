@@ -379,21 +379,6 @@ section[id] {
   color: var(--link);
 }
 
-.section-bar.is-stuck .section-anchor::after {
-  content: "\2191";
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--muted);
-  opacity: 0.7;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.section-bar.is-stuck .section-anchor:hover::after {
-  opacity: 1;
-  color: var(--link);
-  transform: translateY(-1px);
-}
-
 /* Selected Projects Sticky Filter Bar & Expand/Collapse */
 .section-bar-row {
   display: flex;

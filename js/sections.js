@@ -252,10 +252,14 @@
     if (toggleBtn) {
       toggleBtn.addEventListener("click", function () {
         var collapsing = state.mode === "all";
+        var prevTop = collapsing ? toggleBtn.getBoundingClientRect().top : 0;
         state.mode = collapsing ? "selected" : "all";
         applyFilter({ fromUser: true });
         if (collapsing) {
-          scrollToProjectsTopIfBelow();
+          var delta = toggleBtn.getBoundingClientRect().top - prevTop;
+          if (Math.abs(delta) > 1) {
+            window.scrollBy({ top: delta, behavior: "auto" });
+          }
         }
       });
     }
