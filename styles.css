@@ -525,6 +525,11 @@ section[id] {
   display: none;
 }
 
+.entry-list.is-proj-animating .entry-row,
+.entry-list.is-proj-animating .entry-row * {
+  transition: none !important;
+}
+
 .proj-more-wrap {
   display: flex;
   justify-content: center;

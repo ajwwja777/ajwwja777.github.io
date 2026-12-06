@@ -95,13 +95,50 @@
     }
     updateStickyState();
 
+    var navScrollRaf = 0;
+    function glideScrollTo(destY, dur) {
+      if (navScrollRaf) {
+        window.cancelAnimationFrame(navScrollRaf);
+        navScrollRaf = 0;
+      }
+      var targetY = Math.max(0, destY);
+      var startY = window.scrollY;
+      if (reduceMotion || Math.abs(targetY - startY) < 2) {
+        window.scrollTo({ top: targetY, behavior: "instant" });
+        return;
+      }
+      var startT = 0;
+      var d = dur || 680;
+      function cancelOnUserInput() {
+        if (navScrollRaf) {
+          window.cancelAnimationFrame(navScrollRaf);
+          navScrollRaf = 0;
+        }
+        window.removeEventListener("wheel", cancelOnUserInput);
+        window.removeEventListener("touchstart", cancelOnUserInput);
+      }
+      window.addEventListener("wheel", cancelOnUserInput, { passive: true });
+      window.addEventListener("touchstart", cancelOnUserInput, { passive: true });
+      function step(now) {
+        if (!startT) startT = now;
+        var t = Math.min(1, (now - startT) / d);
+        var p = 1 - Math.pow(1 - t, 4);
+        window.scrollTo({ top: startY + (targetY - startY) * p, behavior: "instant" });
+        if (t < 1) {
+          navScrollRaf = window.requestAnimationFrame(step);
+        } else {
+          navScrollRaf = 0;
+          window.removeEventListener("wheel", cancelOnUserInput);
+          window.removeEventListener("touchstart", cancelOnUserInput);
+        }
+      }
+      navScrollRaf = window.requestAnimationFrame(step);
+    }
+
     if (topnavBrand) {
       topnavBrand.addEventListener("click", function (ev) {
         ev.preventDefault();
-        window.scrollTo({
-          top: 0,
-          behavior: reduceMotion ? "auto" : "smooth"
-        });
+        glideScrollTo(0, 680);
         if (window.history && window.history.replaceState) {
           window.history.replaceState(null, "", "#bio");
         }
@@ -119,15 +156,12 @@
         window.clearTimeout(lockTimer);
         lockTimer = window.setTimeout(function () {
           lockedNavId = null;
-        }, 750);
+        }, 760);
         var h = syncTopnavHeight();
         var y = (id === "bio" && anchor.closest(".topnav-links"))
           ? 0
           : target.getBoundingClientRect().top + window.scrollY - (h - 1);
-        window.scrollTo({
-          top: Math.max(0, y),
-          behavior: reduceMotion ? "auto" : "smooth"
-        });
+        glideScrollTo(y, 680);
         navLinks.forEach(function (a) {
           a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
         });
@@ -141,8 +175,9 @@
   function initProjectsFilter() {
     var section = document.getElementById("projects");
     if (!section) return;
+    var listEl = $(".entry-list", section);
     var items = $$(".entry-list .entry-row", section);
-    if (!items.length) return;
+    if (!listEl || !items.length) return;
 
     var segButtons = $$(".proj-controls .seg button[data-mode]", section);
     var thumb = $(".proj-controls .seg-thumb", section);
@@ -151,9 +186,10 @@
     var statusEl = document.getElementById("project-status");
     var toggleBtn = document.getElementById("project-toggle-more");
 
+    var extraItems = items.filter(function (el) { return !el.hasAttribute("data-selected"); });
     var totalCount = items.length;
-    var selectedCount = items.filter(function (el) { return el.hasAttribute("data-selected"); }).length;
-    var hiddenCount = Math.max(0, totalCount - selectedCount);
+    var selectedCount = totalCount - extraItems.length;
+    var hiddenCount = extraItems.length;
 
     var selCountEl = $(".seg button[data-mode='selected'] .count", section);
     var allCountEl = $(".seg button[data-mode='all'] .count", section);
@@ -161,11 +197,37 @@
     if (allCountEl) allCountEl.textContent = String(totalCount);
 
     var state = { mode: "selected", query: "" };
+    var activeRaf = 0;
 
     function ensureRevealed(el) {
       if (el.classList.contains("reveal") && !el.classList.contains("is-in")) {
         el.classList.add("is-in");
       }
+    }
+
+    function clearInlineItemStyles() {
+      extraItems.forEach(function (el) {
+        el.style.height = "";
+        el.style.minHeight = "";
+        el.style.paddingTop = "";
+        el.style.paddingBottom = "";
+        el.style.borderTopWidth = "";
+        el.style.borderBottomWidth = "";
+        el.style.marginBottom = "";
+        el.style.opacity = "";
+        el.style.overflow = "";
+        el.style.pointerEvents = "";
+        el.style.boxShadow = "";
+      });
+    }
+
+    function cancelProjAnim() {
+      if (activeRaf) {
+        window.cancelAnimationFrame(activeRaf);
+        activeRaf = 0;
+      }
+      listEl.classList.remove("is-proj-animating");
+      clearInlineItemStyles();
     }
 
     function moveThumb() {
@@ -176,15 +238,9 @@
       thumb.style.transform = "translateX(" + Math.max(0, active.offsetLeft - 3) + "px)";
     }
 
-    function scrollToProjectsTopIfBelow() {
+    function getProjectsTopY() {
       var h = syncTopnavHeight();
-      var top = section.getBoundingClientRect().top + window.scrollY - (h - 1);
-      if (window.scrollY > top + 20) {
-        window.scrollTo({
-          top: Math.max(0, top),
-          behavior: reduceMotion ? "auto" : "smooth"
-        });
-      }
+      return Math.max(0, section.getBoundingClientRect().top + window.scrollY - (h - 1));
     }
 
     function applyFilter(options) {
@@ -252,31 +308,171 @@
       doc.classList.add("projects-ready");
     }
 
+    // Silky synchronized transition for Selected <-> All + smooth viewport scroll/anchor
+    function transitionMode(nextMode, scrollBehaviorMode) {
+      // scrollBehaviorMode: "to-top" | "anchor-bottom"
+      cancelProjAnim();
+
+      var prevMode = state.mode;
+      var startScrollY = window.scrollY;
+      var anchorBtnViewportY = toggleBtn ? toggleBtn.getBoundingClientRect().top : 0;
+
+      if (nextMode === prevMode) {
+        if (scrollBehaviorMode === "to-top") {
+          var destOnlyY = getProjectsTopY();
+          if (Math.abs(startScrollY - destOnlyY) > 3 && !reduceMotion) {
+            var sStart = performance.now();
+            var sDur = 720;
+            (function stepScroll(now) {
+              var t = Math.min(1, (now - sStart) / sDur);
+              var p = 1 - Math.pow(1 - t, 4);
+              window.scrollTo({ top: startScrollY + (destOnlyY - startScrollY) * p, behavior: "instant" });
+              if (t < 1) activeRaf = window.requestAnimationFrame(stepScroll);
+              else activeRaf = 0;
+            })(sStart);
+          } else if (Math.abs(startScrollY - destOnlyY) > 3) {
+            window.scrollTo({ top: destOnlyY, behavior: "auto" });
+          }
+        }
+        return;
+      }
+
+      var expanding = nextMode === "all";
+      state.mode = nextMode;
+
+      if (reduceMotion || !extraItems.length) {
+        applyFilter({ fromUser: true });
+        if (scrollBehaviorMode === "to-top") {
+          window.scrollTo({ top: getProjectsTopY(), behavior: "auto" });
+        } else if (scrollBehaviorMode === "anchor-bottom" && toggleBtn) {
+          var jumpY = Math.max(0, window.scrollY + toggleBtn.getBoundingClientRect().top - anchorBtnViewportY);
+          window.scrollTo({ top: jumpY, behavior: "instant" });
+        }
+        return;
+      }
+
+      listEl.classList.add("is-proj-animating");
+
+      // Temporarily show all items so we can measure natural full heights & paddings cleanly
+      items.forEach(function (el) {
+        el.classList.remove("is-filtered");
+        ensureRevealed(el);
+      });
+
+      var listCs = window.getComputedStyle(listEl);
+      var listGap = parseFloat(listCs.rowGap || listCs.gap) || 20;
+
+      var metrics = extraItems.map(function (el) {
+        var cs = window.getComputedStyle(el);
+        return {
+          el: el,
+          h: el.offsetHeight,
+          pt: parseFloat(cs.paddingTop) || 16,
+          pb: parseFloat(cs.paddingBottom) || 16,
+          bt: parseFloat(cs.borderTopWidth) || 1,
+          bb: parseFloat(cs.borderBottomWidth) || 1
+        };
+      });
+
+      segButtons.forEach(function (btn) {
+        var pressed = btn.getAttribute("data-mode") === nextMode;
+        btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+      });
+      moveThumb();
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-expanded", expanding ? "true" : "false");
+        toggleBtn.textContent = expanding
+          ? "Collapse to " + selectedCount + " selected projects"
+          : "Show all " + totalCount + " projects (+" + hiddenCount + " more)";
+      }
+
+      function applyProgress(k) {
+        var inv = 1 - k;
+        for (var i = 0; i < metrics.length; i++) {
+          var m = metrics[i];
+          var el = m.el;
+          el.style.minHeight = "0px";
+          el.style.overflow = "hidden";
+          el.style.pointerEvents = "none";
+          el.style.height = (m.h * k).toFixed(2) + "px";
+          el.style.paddingTop = (m.pt * k).toFixed(2) + "px";
+          el.style.paddingBottom = (m.pb * k).toFixed(2) + "px";
+          el.style.borderTopWidth = (m.bt * k).toFixed(2) + "px";
+          el.style.borderBottomWidth = (m.bb * k).toFixed(2) + "px";
+          el.style.marginBottom = (-listGap * inv).toFixed(2) + "px";
+          el.style.opacity = Math.max(0, Math.min(1, (k - 0.08) / 0.92)).toFixed(3);
+          el.style.boxShadow = k < 0.12 ? "none" : "";
+        }
+      }
+
+      applyProgress(expanding ? 0 : 1);
+      var targetTopY = getProjectsTopY();
+
+      var startTime = 0;
+      var duration = 760;
+
+      function tick(now) {
+        if (!startTime) startTime = now;
+        var t = Math.min(1, (now - startTime) / duration);
+        var p = 1 - Math.pow(1 - t, 4);
+        var k = expanding ? p : (1 - p);
+
+        applyProgress(k);
+
+        if (scrollBehaviorMode === "to-top") {
+          var nextScroll = startScrollY + (targetTopY - startScrollY) * p;
+          window.scrollTo({ top: Math.max(0, nextScroll), behavior: "instant" });
+        } else if (scrollBehaviorMode === "anchor-bottom" && toggleBtn) {
+          var curBtnTop = toggleBtn.getBoundingClientRect().top;
+          var anchoredScroll = Math.max(0, window.scrollY + (curBtnTop - anchorBtnViewportY));
+          window.scrollTo({ top: anchoredScroll, behavior: "instant" });
+        }
+
+        if (t < 1) {
+          activeRaf = window.requestAnimationFrame(tick);
+        } else {
+          activeRaf = 0;
+          listEl.classList.remove("is-proj-animating");
+          clearInlineItemStyles();
+          applyFilter({ fromUser: true });
+          if (scrollBehaviorMode === "anchor-bottom" && toggleBtn) {
+            var finalBtnTop = toggleBtn.getBoundingClientRect().top;
+            if (Math.abs(finalBtnTop - anchorBtnViewportY) > 0.5) {
+              window.scrollTo({
+                top: Math.max(0, window.scrollY + (finalBtnTop - anchorBtnViewportY)),
+                behavior: "instant"
+              });
+            }
+          }
+        }
+      }
+
+      activeRaf = window.requestAnimationFrame(tick);
+    }
+
     segButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var nextMode = btn.getAttribute("data-mode");
         if (searchInput && searchInput.value) {
+          cancelProjAnim();
           searchInput.value = "";
           state.query = "";
+          state.mode = nextMode;
+          applyFilter({ fromUser: true });
+          window.scrollTo({ top: getProjectsTopY(), behavior: reduceMotion ? "auto" : "smooth" });
+          return;
         }
-        var changed = nextMode !== state.mode;
-        state.mode = nextMode;
-        applyFilter({ fromUser: true });
-        if (changed) {
-          scrollToProjectsTopIfBelow();
-        }
+        transitionMode(nextMode, "to-top");
       });
     });
 
     if (toggleBtn) {
       toggleBtn.addEventListener("click", function () {
         var collapsing = state.mode === "all";
-        var prevTop = collapsing ? toggleBtn.getBoundingClientRect().top : 0;
-        state.mode = collapsing ? "selected" : "all";
-        applyFilter({ fromUser: true });
         if (collapsing) {
-          var nextY = Math.max(0, window.scrollY + toggleBtn.getBoundingClientRect().top - prevTop);
-          window.scrollTo({ top: nextY, behavior: "instant" });
+          transitionMode("selected", "anchor-bottom");
+        } else {
+          transitionMode("all", "to-top");
         }
       });
     }
@@ -286,12 +482,14 @@
       searchInput.addEventListener("input", function () {
         window.clearTimeout(timer);
         timer = window.setTimeout(function () {
+          cancelProjAnim();
           state.query = searchInput.value;
           applyFilter({ fromUser: true });
         }, 90);
       });
       searchInput.addEventListener("keydown", function (ev) {
         if (ev.key === "Escape") {
+          cancelProjAnim();
           searchInput.value = "";
           state.query = "";
           applyFilter({ fromUser: true });
@@ -302,6 +500,7 @@
 
     if (clearBtn && searchInput) {
       clearBtn.addEventListener("click", function () {
+        cancelProjAnim();
         searchInput.value = "";
         state.query = "";
         applyFilter({ fromUser: true });
