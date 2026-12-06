@@ -69,8 +69,8 @@
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
         <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
         <a href="#beyond">Beyond Research</a>
       </nav>
     </div>
@@ -217,8 +217,8 @@
           <div class="proj-controls">
             <div class="seg" role="group" aria-label="Filter projects">
               <span class="seg-thumb" aria-hidden="true"></span>
-              <button type="button" data-mode="selected" aria-pressed="true">Selected <span class="count">6</span></button>
-              <button type="button" data-mode="all" aria-pressed="false">All <span class="count">15</span></button>
+              <button type="button" data-mode="selected" aria-pressed="true">Selected <span class="count">5</span></button>
+              <button type="button" data-mode="all" aria-pressed="false">All <span class="count">14</span></button>
             </div>
             <label class="proj-search" aria-label="Search projects">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -303,7 +303,7 @@
           </div>
         </article>
 
-        <article class="entry-row" data-selected>
+        <article class="entry-row">
           <div class="entry-media">
             <a href="https://www.xiaohongshu.com/explore/6a759a9d0000000033009b92?xsec_token=ABn3uqIsrUg2eba1MKHCBAtLVUfTPwqH-5Nxp-kxh87Cc=&amp;xsec_source=pc_user" target="_blank" rel="noopener noreferrer">
               <video playsinline autoplay loop muted preload="auto" poster="media/cobot-hil-poster.jpg" aria-label="Cobot Magic human-in-the-loop deployment preview">
@@ -321,7 +321,7 @@
           </div>
         </article>
 
-        <article class="entry-row" data-selected>
+        <article class="entry-row">
           <div class="entry-media">
             <video playsinline autoplay loop muted preload="auto" poster="media/cobot-guide-poster.jpg" aria-label="Cobot Magic end-to-end data collection and deployment guide preview">
               <source src="media/cobot-guide-preview.mp4" type="video/mp4">
@@ -352,7 +352,7 @@
           </div>
         </article>
 
-        <article class="entry-row">
+        <article class="entry-row" data-selected>
           <div class="entry-media">
             <a href="media/gnn-branching-preview.mp4" target="_blank" rel="noopener noreferrer">
               <video playsinline autoplay loop muted preload="auto" poster="media/gnn-branching-poster.jpg" aria-label="Animated overview of GNN-based branching policy for alpha-beta-CROWN">
@@ -443,20 +443,6 @@
           </div>
         </article>
 
-        <article class="entry-row">
-          <div class="entry-media">
-            <a href="https://github.com/ajwwja777/codex-notify">
-              <img class="entry-media-contain" src="media/codex-notify-preview.jpg" alt="Codex Notify Windows tray app and mobile push notification workflow">
-            </a>
-          </div>
-          <div class="entry-body">
-            <a class="item-heading" href="https://github.com/ajwwja777/codex-notify">Codex Notify</a>
-            <p class="paper-links">
-              <a href="https://github.com/ajwwja777/codex-notify">code</a>
-            </p>
-            <p class="entry-summary">Built a lightweight Windows tray utility that monitors Codex CLI and VS Code agent turn completions and delivers instant mobile summaries via pushplus.</p>
-          </div>
-        </article>
 
         <article class="entry-row">
           <div class="entry-media">
@@ -489,7 +475,68 @@
         </article>
       </div>
       <div class="proj-more-wrap">
-        <button type="button" class="proj-more-btn" id="project-toggle-more" aria-expanded="false">Show all 15 projects (+9 more)</button>
+        <button type="button" class="proj-more-btn" id="project-toggle-more" aria-expanded="false">Show all 14 projects (+9 more)</button>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section id="services" class="page-section" aria-labelledby="services-heading">
+      <div class="section-bar">
+        <h2 class="section-heading" id="services-heading"><a class="section-anchor" href="#services">Services</a></h2>
+      </div>
+
+      <div class="service-review-card">
+        <span class="service-badge">Reviewer</span>
+        <span class="service-venue"><strong><em>IEEE International Conference on Robotics and Automation (ICRA)</em></strong></span>
+        <span class="service-year">2027</span>
+      </div>
+
+      <div class="service-list">
+        <div class="service-item">
+          <div class="service-row">
+            <span class="service-badge service-badge-muted">Teaching Assistant</span>
+            <div class="service-info">
+              <strong>Assembly Language &amp; Interfacing</strong> <span class="service-dates">(2025)</span> — Recorded lab walkthroughs on IA-32 branching, array addressing, and 8255/8253 interfacing problems.
+            </div>
+            <button type="button" class="service-demo-btn" aria-expanded="false" aria-controls="ta-demo-asm">Demo</button>
+          </div>
+          <div id="ta-demo-asm" class="service-demo-panel" hidden>
+            <a class="service-demo-link" href="https://www.bilibili.com/video/BV11XJnzKEzn/" target="_blank" rel="noopener noreferrer">
+              <video playsinline autoplay loop muted preload="metadata" poster="media/ta-asm-poster.jpg" aria-label="Assembly Language and Interfacing TA lecture preview">
+                <source src="media/ta-asm-preview.mp4" type="video/mp4">
+              </video>
+              <span class="service-demo-badge">Bilibili</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-row">
+            <span class="service-badge service-badge-muted">Teaching Assistant</span>
+            <div class="service-info">
+              <strong>Computer Networks</strong> <span class="service-dates">(2024)</span> — Guided Packet Tracer multi-subnet topologies, VLAN trunking, static routing, and server labs.
+            </div>
+            <button type="button" class="service-demo-btn" aria-expanded="false" aria-controls="ta-demo-net">Demo</button>
+          </div>
+          <div id="ta-demo-net" class="service-demo-panel" hidden>
+            <a class="service-demo-link" href="https://www.bilibili.com/video/BV1sZ6yYVE8K/" target="_blank" rel="noopener noreferrer">
+              <video playsinline autoplay loop muted preload="metadata" poster="media/ta-net-poster.jpg" aria-label="Computer Networks TA topology and CLI animation preview">
+                <source src="media/ta-net-preview.mp4" type="video/mp4">
+              </video>
+              <span class="service-demo-badge">Bilibili</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-row">
+            <span class="service-badge service-badge-muted">Teaching Assistant</span>
+            <div class="service-info">
+              <strong>Academic English</strong> <span class="service-dates">(2022 – 2024)</span> — Supported undergraduate technical reading and oral presentations at XAUT.
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -579,67 +626,6 @@
             </div>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <hr class="divider">
-
-    <section id="services" class="page-section" aria-labelledby="services-heading">
-      <div class="section-bar">
-        <h2 class="section-heading" id="services-heading"><a class="section-anchor" href="#services">Services</a></h2>
-      </div>
-
-      <div class="service-review-card">
-        <span class="service-badge">Reviewer</span>
-        <span class="service-venue"><strong><em>IEEE International Conference on Robotics and Automation (ICRA)</em></strong></span>
-        <span class="service-year">2027</span>
-      </div>
-
-      <div class="service-list">
-        <div class="service-item">
-          <div class="service-row">
-            <span class="service-badge service-badge-muted">Teaching Assistant</span>
-            <div class="service-info">
-              <strong>Assembly Language &amp; Interfacing</strong> <span class="service-dates">(2025)</span> — Recorded lab walkthroughs on IA-32 branching, array addressing, and 8255/8253 interfacing problems.
-            </div>
-            <button type="button" class="service-demo-btn" aria-expanded="false" aria-controls="ta-demo-asm">Demo</button>
-          </div>
-          <div id="ta-demo-asm" class="service-demo-panel" hidden>
-            <a class="service-demo-link" href="https://www.bilibili.com/video/BV11XJnzKEzn/" target="_blank" rel="noopener noreferrer">
-              <video playsinline autoplay loop muted preload="metadata" poster="media/ta-asm-poster.jpg" aria-label="Assembly Language and Interfacing TA lecture preview">
-                <source src="media/ta-asm-preview.mp4" type="video/mp4">
-              </video>
-              <span class="service-demo-badge">Bilibili</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="service-item">
-          <div class="service-row">
-            <span class="service-badge service-badge-muted">Teaching Assistant</span>
-            <div class="service-info">
-              <strong>Computer Networks</strong> <span class="service-dates">(2024)</span> — Guided Packet Tracer multi-subnet topologies, VLAN trunking, static routing, and server labs.
-            </div>
-            <button type="button" class="service-demo-btn" aria-expanded="false" aria-controls="ta-demo-net">Demo</button>
-          </div>
-          <div id="ta-demo-net" class="service-demo-panel" hidden>
-            <a class="service-demo-link" href="https://www.bilibili.com/video/BV1sZ6yYVE8K/" target="_blank" rel="noopener noreferrer">
-              <video playsinline autoplay loop muted preload="metadata" poster="media/ta-net-poster.jpg" aria-label="Computer Networks TA topology and CLI animation preview">
-                <source src="media/ta-net-preview.mp4" type="video/mp4">
-              </video>
-              <span class="service-demo-badge">Bilibili</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="service-item">
-          <div class="service-row">
-            <span class="service-badge service-badge-muted">Teaching Assistant</span>
-            <div class="service-info">
-              <strong>Academic English</strong> <span class="service-dates">(2022 – 2024)</span> — Supported undergraduate technical reading and oral presentations at XAUT.
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
