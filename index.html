@@ -54,10 +54,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
   <script src="js/hidebib.js?v=3" defer></script>
   <script src="js/timeline.js?v=2" defer></script>
   <script src="js/reveal.js?v=1" defer></script>
+  <script src="js/sections.js?v=1" defer></script>
 </head>
 <body>
   <header class="topnav">
@@ -75,11 +76,16 @@
   </header>
 
   <main class="container">
-    <header class="intro-header" id="bio">
-      <h1 class="page-heading">Jiaan Wang <span lang="zh">「王嘉安」</span></h1>
-    </header>
+    <section id="bio" class="page-section" aria-labelledby="bio-heading">
+      <header class="intro-header">
+        <h1 class="page-heading">Jiaan Wang <span lang="zh">「王嘉安」</span></h1>
+      </header>
 
-    <section class="intro-grid" aria-label="Biography">
+      <div class="section-bar">
+        <h2 class="section-heading" id="bio-heading"><a class="section-anchor" href="#bio">Bio</a></h2>
+      </div>
+
+      <div class="intro-grid" aria-label="Biography">
       <div class="intro-photo-col">
         <div class="profile-photo-frame">
           <img class="profile-photo" src="media/profile.jpg?v=3" alt="Jiaan Wang" draggable="false">
@@ -123,12 +129,15 @@
           I’m always happy to chat about embodied AI, real-robot work, or potential collaborations. Feel free to reach out at <a href="mailto:kgreyai@gmail.com">kgreyai [AT] gmail.com</a>, or find me on X and WeChat on the left.
         </p>
       </div>
+      </div>
     </section>
 
     <hr class="divider">
 
-    <section id="news" aria-labelledby="news-heading">
-      <h2 class="section-heading" id="news-heading">News</h2>
+    <section id="news" class="page-section" aria-labelledby="news-heading">
+      <div class="section-bar">
+        <h2 class="section-heading" id="news-heading"><a class="section-anchor" href="#news">News</a></h2>
+      </div>
       <ul class="news-list">
         <li><span class="news-date">[10/2026]</span> Our work <a href="https://yuhengna.github.io/EvoMem-VLA/">EvoMem-VLA</a> on state-evolution memory for long-horizon manipulation is released on <a href="https://arxiv.org/abs/2610.05418">arXiv</a>.</li>
         <li><span class="news-date">[08/2026]</span> Our paper <em>A Station-Free UAV–UGV System for Autonomous Last-Mile Delivery</em> is accepted by <strong>IEEE RCAR 2026</strong>!</li>
@@ -139,8 +148,10 @@
 
     <hr class="divider">
 
-    <section id="publications" aria-labelledby="publications-heading">
-      <h2 class="section-heading" id="publications-heading">Publications</h2>
+    <section id="publications" class="page-section" aria-labelledby="publications-heading">
+      <div class="section-bar">
+        <h2 class="section-heading" id="publications-heading"><a class="section-anchor" href="#publications">Publications</a></h2>
+      </div>
       <div class="entry-list">
         <article class="entry-row">
           <div class="entry-media">
@@ -198,10 +209,30 @@
 
     <hr class="divider">
 
-    <section id="projects" aria-labelledby="projects-heading">
-      <h2 class="section-heading" id="projects-heading">Selected Projects</h2>
+    <section id="projects" class="page-section" aria-labelledby="projects-heading">
+      <div class="section-bar section-bar-projects">
+        <div class="section-bar-row">
+          <h2 class="section-heading" id="projects-heading"><a class="section-anchor" href="#projects">Selected Projects</a></h2>
+          <div class="proj-controls">
+            <div class="seg" role="group" aria-label="Filter projects">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button type="button" data-mode="selected" aria-pressed="true">Selected <span class="count">6</span></button>
+              <button type="button" data-mode="all" aria-pressed="false">All <span class="count">10</span></button>
+            </div>
+            <label class="proj-search" aria-label="Search projects">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="project-search" type="search" placeholder="Search projects..." autocomplete="off">
+              <button type="button" id="project-search-clear" class="proj-search-clear" aria-label="Clear search" hidden>&times;</button>
+            </label>
+          </div>
+        </div>
+        <p class="proj-status" id="project-status" aria-live="polite" hidden></p>
+      </div>
       <div class="entry-list">
-        <article class="entry-row">
+        <article class="entry-row" data-selected>
           <div class="entry-media">
             <video class="entry-media-sim" playsinline autoplay loop muted preload="auto" poster="media/cobot-real2sim-poster.jpg" aria-label="Cobot Magic Real-to-Sim multi-view parallel simulation preview">
               <source src="media/cobot-real2sim-preview.mp4" type="video/mp4">
@@ -217,7 +248,7 @@
           </div>
         </article>
 
-        <article class="entry-row">
+        <article class="entry-row" data-selected>
           <div class="entry-media">
             <a href="https://github.com/ajwwja777/rl-platform/blob/main/demo/franka_rl_demo.mp4" target="_blank" rel="noopener noreferrer">
               <video playsinline autoplay loop muted preload="auto" poster="media/franka-rl-poster.jpg" aria-label="Real-robot reinforcement learning peg insertion on Franka arm">
@@ -235,7 +266,7 @@
           </div>
         </article>
 
-        <article class="entry-row">
+        <article class="entry-row" data-selected>
           <div class="entry-media">
             <a href="https://github.com/ajwwja777/cobot-web">
               <video class="entry-media-ui" playsinline autoplay loop muted preload="auto" poster="media/cobot-web-poster.jpg" aria-label="Cobot Magic Web Platform live demonstration">
@@ -253,7 +284,7 @@
           </div>
         </article>
 
-        <article class="entry-row">
+        <article class="entry-row" data-selected>
           <div class="entry-media">
             <a href="https://www.xiaohongshu.com/explore/6a7d7cef0000000035017a22?xsec_token=ABB1y2Yqoon4hu2pDW0qlHchPck9t6TiHcZAeh9Lj9HSg=&amp;xsec_source=pc_user" target="_blank" rel="noopener noreferrer">
               <video playsinline autoplay loop muted preload="auto" poster="media/cobot-dagger-poster.jpg" aria-label="Cobot Magic real-robot DAgger manipulation preview">
@@ -271,7 +302,7 @@
           </div>
         </article>
 
-        <article class="entry-row">
+        <article class="entry-row" data-selected>
           <div class="entry-media">
             <a href="https://www.xiaohongshu.com/explore/6a759a9d0000000033009b92?xsec_token=ABn3uqIsrUg2eba1MKHCBAtLVUfTPwqH-5Nxp-kxh87Cc=&amp;xsec_source=pc_user" target="_blank" rel="noopener noreferrer">
               <video playsinline autoplay loop muted preload="auto" poster="media/cobot-hil-poster.jpg" aria-label="Cobot Magic human-in-the-loop deployment preview">
@@ -289,7 +320,7 @@
           </div>
         </article>
 
-        <article class="entry-row">
+        <article class="entry-row" data-selected>
           <div class="entry-media">
             <video playsinline autoplay loop muted preload="auto" poster="media/cobot-guide-poster.jpg" aria-label="Cobot Magic end-to-end data collection and deployment guide preview">
               <source src="media/cobot-guide-preview.mp4" type="video/mp4">
@@ -380,12 +411,17 @@
           </div>
         </article>
       </div>
+      <div class="proj-more-wrap">
+        <button type="button" class="proj-more-btn" id="project-toggle-more" aria-expanded="false">Show all 10 projects (+4 more)</button>
+      </div>
     </section>
 
     <hr class="divider">
 
-    <section id="experience" aria-labelledby="experience-heading">
-      <h2 class="section-heading" id="experience-heading">Research Experience</h2>
+    <section id="experience" class="page-section" aria-labelledby="experience-heading">
+      <div class="section-bar">
+        <h2 class="section-heading" id="experience-heading"><a class="section-anchor" href="#experience">Research Experience</a></h2>
+      </div>
       <div class="vtl" data-layout="chrono" data-from="2023-07" data-to="2026-12">
         <div class="vtl-spine" aria-hidden="true"></div>
         <div class="vtl-years" aria-hidden="true">
@@ -471,8 +507,10 @@
 
     <hr class="divider">
 
-    <section id="beyond" aria-labelledby="beyond-heading">
-      <h2 class="section-heading" id="beyond-heading">Beyond Research</h2>
+    <section id="beyond" class="page-section" aria-labelledby="beyond-heading">
+      <div class="section-bar">
+        <h2 class="section-heading" id="beyond-heading"><a class="section-anchor" href="#beyond">Beyond Research</a></h2>
+      </div>
       <div class="beyond-note">
         <p>
           Outside of robotics, I have a deep and lasting love for philosophy. I want to build a worldview of my own by paying close attention to the small details of everyday life, thinking through them carefully until they form a clear picture of how I see the world.
