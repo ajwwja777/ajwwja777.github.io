@@ -156,11 +156,49 @@ section[id] {
   min-width: 0;
 }
 
+.profile-photo-frame {
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: translate 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
 .profile-photo {
   display: block;
   width: 100%;
-  border-radius: 15px;
-  border: 1px solid #e6e9ee;
+  pointer-events: none;
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-photo-frame:hover {
+    translate: 0 -4px;
+    border-color: #c8d3e1;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+  }
+
+  .profile-photo-frame:hover .profile-photo {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-photo-frame,
+  .profile-photo {
+    transition: none;
+  }
+
+  .profile-photo-frame:hover {
+    translate: none;
+  }
+
+  .profile-photo-frame:hover .profile-photo {
+    transform: none;
+  }
 }
 
 .intro-photo-col .bio-links {
