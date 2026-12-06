@@ -267,22 +267,46 @@ section[id] {
   margin-right: 4px;
 }
 
-/* Publications & Selected Projects (Left 38% / Right 62%) */
+/* Publications & Selected Projects (Left 38% / Right 62%, card style adapted from Shuai Zhou) */
 .entry-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .entry-row {
   display: grid;
   grid-template-columns: 38% minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
+  gap: 20px;
+  align-items: center;
+  padding: 16px 18px;
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  transition: translate 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .entry-row:hover {
+    translate: 0 -5px;
+    border-color: #c8d3e1;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.10);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-row {
+    transition: none;
+  }
+
+  .entry-row:hover {
+    translate: none;
+  }
 }
 
 .entry-media {
-  border-radius: 14px;
+  border-radius: 10px;
   overflow: hidden;
   border: 1px solid #e6e9ee;
   background: #f7f9fc;
@@ -853,9 +877,14 @@ section[id] {
     margin: 0 auto 4px;
   }
 
+  .entry-list {
+    gap: 16px;
+  }
+
   .entry-row {
     grid-template-columns: 1fr;
     gap: 14px;
+    padding: 14px;
   }
 
   .entry-media {
@@ -948,6 +977,10 @@ section[id] {
     transition: opacity 0.85s var(--reveal-ease), transform 1.05s var(--reveal-ease);
   }
 
+  .js .entry-row.reveal {
+    transition: opacity 0.85s var(--reveal-ease), transform 1.05s var(--reveal-ease), translate 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+
   .js .entry-row.reveal:not(.is-in) {
     opacity: 0;
     transform: translateY(34px);
@@ -963,7 +996,7 @@ section[id] {
   }
 
   .js .entry-row.reveal.is-in .entry-media {
-    clip-path: inset(0 0 0 0 round 14px);
+    clip-path: inset(0 0 0 0 round 10px);
     opacity: 1;
   }
 
