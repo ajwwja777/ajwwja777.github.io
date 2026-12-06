@@ -558,18 +558,65 @@ section[id] {
 
 /* News */
 .news-list {
+  list-style: none;
   margin: 0;
-  padding-left: 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .news-list li {
-  margin: 6px 0;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 13px 18px;
+  background: #ffffff;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  transition: translate 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .news-list li:hover {
+    translate: 0 -5px;
+    border-color: #c8d3e1;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.10);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-list li {
+    transition: none;
+  }
+
+  .news-list li:hover {
+    translate: none;
+  }
 }
 
 .news-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.news-body {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
 }
 
 /* Publications & Selected Projects (Left 38% / Right 62%, card style adapted from Shuai Zhou) */
@@ -1052,21 +1099,34 @@ section[id] {
 .service-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .service-item {
-  padding: 13px 16px;
+  padding: 15px 18px;
   background: #ffffff;
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: 14px;
   box-shadow: var(--card-shadow);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition: translate 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
-.service-item:hover {
-  border-color: #d2dbe7;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+@media (hover: hover) and (pointer: fine) {
+  .service-item:hover {
+    translate: 0 -5px;
+    border-color: #c8d3e1;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.10);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-item {
+    transition: none;
+  }
+
+  .service-item:hover {
+    translate: none;
+  }
 }
 
 .service-row {
@@ -1224,13 +1284,59 @@ section[id] {
 
 /* Beyond Research */
 .beyond-note p {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: #333333;
-  line-height: 1.75;
+  line-height: 1.68;
 }
 
-.beyond-note p:last-child {
-  margin-bottom: 0;
+.beyond-quote {
+  margin: 6px 0 16px;
+  padding: 3px 0 3px 12px;
+  border-left: 2.5px solid #cbd8e6;
+  color: #334155;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.beyond-quote-sub {
+  color: #64748b;
+  font-size: 13.5px;
+  margin-left: 4px;
+}
+
+.vinyl-link {
+  white-space: normal;
+}
+
+.vinyl-icon {
+  display: inline-block;
+  vertical-align: -2.5px;
+  margin-right: 4px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+  transform-origin: 50% 50%;
+}
+
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vinyl-link:hover .vinyl-icon,
+  .vinyl-link:focus-visible .vinyl-icon {
+    animation: vinyl-spin 1.8s linear infinite;
+  }
+}
+
+.beyond-tags {
+  margin: 14px 0 0;
+}
+
+.beyond-tags .tag-k {
+  font-weight: 600;
+  color: #475569;
+  margin-right: 2px;
 }
 
 /* Visitor Map */
@@ -1413,6 +1519,16 @@ section[id] {
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 10px;
+  }
+
+  .news-list li {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 12px 14px;
+  }
+
+  .news-date {
+    justify-self: start;
   }
 
   .service-lead {
