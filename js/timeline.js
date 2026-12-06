@@ -9,11 +9,12 @@
     return Number(parts[0]) * 12 + Number(parts[1]);
   }
 
-  function pctInRange(ym, start, end) {
-    var a = monthIndex(start);
-    var b = monthIndex(end);
+  // Reverse chronological: `end` (latest/present) is 0% at top, `start` (earliest) is 100% at bottom
+  function pctInRange(ym, earliest, latest) {
+    var a = monthIndex(earliest);
+    var b = monthIndex(latest);
     if (b <= a) return 0;
-    return ((monthIndex(ym) - a) / (b - a)) * 100;
+    return ((b - monthIndex(ym)) / (b - a)) * 100;
   }
 
   function monthLabel(ym) {
@@ -21,11 +22,13 @@
     return MONTH_NAMES[Number(parts[1]) - 1] || "";
   }
 
-  function getInnerHeight(root) {
-    var cs = window.getComputedStyle(root);
-    var pt = parseFloat(cs.paddingTop) || 0;
-    var pb = parseFloat(cs.paddingBottom) || 0;
-    return Math.max(400, root.clientHeight - pt - pb);
+  function setLayerHeight(root, hValue, bottomValue) {
+    [".vtl-spine", ".vtl-years", ".vtl-months", ".vtl-list"].forEach(function (sel) {
+      var el = root.querySelector(sel);
+      if (!el) return;
+      el.style.height = hValue;
+      el.style.bottom = bottomValue;
+    });
   }
 
   function layoutChronoTimeline(root) {
@@ -33,43 +36,47 @@
     if (!items.length) return;
 
     var from = root.getAttribute("data-from") || "2023-07";
-    var to = root.getAttribute("data-to") || "2027-01";
+    var to = root.getAttribute("data-to") || "2026-12";
     var list = root.querySelector(".vtl-list");
     var years = Array.prototype.slice.call(root.querySelectorAll(".vtl-year"));
 
-    // Reset minHeight to base value before measuring
+    // Reset before measuring natural CSS height
     root.style.minHeight = "";
+    setLayerHeight(root, "", "");
+
     var cs = window.getComputedStyle(root);
     var padTop = parseFloat(cs.paddingTop) || 32;
     var padBottom = parseFloat(cs.paddingBottom) || 42;
-
-    var listH = list ? list.clientHeight : 0;
-    var padVertical = list ? Math.max(0, root.clientHeight - listH) : (padTop + padBottom);
-    var baseInnerH = listH > 0 ? listH : Math.max(600, root.clientHeight - padTop - padBottom);
+    var padVertical = padTop + padBottom;
+    var baseInnerH = list && list.clientHeight > 0
+      ? list.clientHeight
+      : Math.max(680, root.clientHeight - padVertical);
 
     function computePositions(innerH) {
       var plans = [];
       items.forEach(function (item) {
         var start = item.getAttribute("data-start");
         var end = item.getAttribute("data-end");
-        var startPct = pctInRange(start, from, to);
-        var endPct = pctInRange(end, from, to);
+        // In reverse chronological order, `end` is closer to top (smaller %) and `start` is lower (larger %)
+        var topPct = pctInRange(end, from, to);
+        var bottomPct = pctInRange(start, from, to);
         var card = item.querySelector(".vtl-card");
         var cardH = card ? card.offsetHeight : 140;
-        var midPct = (startPct + endPct) / 2;
+        var midPct = (topPct + bottomPct) / 2;
         var desiredPx = (midPct / 100) * innerH;
         plans.push({
           item: item,
           side: item.classList.contains("vtl-left") ? "left" : "right",
-          startPct: startPct,
-          endPct: endPct,
+          topPct: topPct,
+          bottomPct: bottomPct,
           cardH: cardH,
           desiredPx: desiredPx
         });
       });
 
       plans.sort(function (a, b) {
-        return a.startPct - b.startPct;
+        if (a.topPct !== b.topPct) return a.topPct - b.topPct;
+        return a.bottomPct - b.bottomPct;
       });
 
       var margin = 20;
@@ -93,42 +100,43 @@
     var firstPass = computePositions(baseInnerH);
     var finalInnerH = baseInnerH;
     if (firstPass.requiredInnerH > finalInnerH) {
-      root.style.minHeight = (firstPass.requiredInnerH + padVertical) + "px";
-      finalInnerH = (list && list.clientHeight > 0) ? list.clientHeight : firstPass.requiredInnerH;
+      finalInnerH = firstPass.requiredInnerH;
       firstPass = computePositions(finalInnerH);
-      // One more check in case expanded height shifted desiredPx downward
       if (firstPass.requiredInnerH > finalInnerH) {
-        root.style.minHeight = (firstPass.requiredInnerH + padVertical) + "px";
-        finalInnerH = (list && list.clientHeight > 0) ? list.clientHeight : firstPass.requiredInnerH;
+        finalInnerH = firstPass.requiredInnerH;
         firstPass = computePositions(finalInnerH);
       }
     }
 
-    var actualInnerH = finalInnerH;
+    // Lock explicit pixel height on layers so animating `root` height never squashes `%` children
+    root.style.minHeight = Math.ceil(finalInnerH + padVertical) + "px";
+    setLayerHeight(root, finalInnerH + "px", "auto");
 
-    // Position year badges
     var yearPxs = [];
     years.forEach(function (el) {
       var pct = pctInRange(el.getAttribute("data-ym"), from, to);
       el.style.top = pct + "%";
-      yearPxs.push((pct / 100) * actualInnerH);
+      yearPxs.push((pct / 100) * finalInnerH);
     });
 
-    // Assign non-overlapping lanes per side and z-order spans chronologically
+    // Assign non-overlapping lanes per side (top-to-bottom in reverse chronological order)
     var ranked = items.slice().sort(function (a, b) {
-      return monthIndex(a.getAttribute("data-start")) - monthIndex(b.getAttribute("data-start"));
+      var diff = monthIndex(b.getAttribute("data-end")) - monthIndex(a.getAttribute("data-end"));
+      if (diff !== 0) return diff;
+      return monthIndex(b.getAttribute("data-start")) - monthIndex(a.getAttribute("data-start"));
     });
-    var laneEnds = { left: [], right: [] };
+    var laneStarts = { left: [], right: [] };
     ranked.forEach(function (item, i) {
       var side = item.classList.contains("vtl-left") ? "left" : "right";
       var sIdx = monthIndex(item.getAttribute("data-start"));
       var eIdx = monthIndex(item.getAttribute("data-end"));
-      var ends = laneEnds[side];
+      var lows = laneStarts[side];
       var lane = 0;
-      while (lane < ends.length && ends[lane] > sIdx) {
+      // Moving top-to-bottom: a lane is still occupied if its previous item extends below `eIdx` (prevStart < eIdx)
+      while (lane < lows.length && lows[lane] < eIdx) {
         lane++;
       }
-      ends[lane] = eIdx;
+      lows[lane] = sIdx;
       item.setAttribute("data-lane", String(lane));
       var span = item.querySelector(".vtl-span");
       if (span) span.style.zIndex = String(2 + i);
@@ -142,18 +150,19 @@
       var connector = item.querySelector(".vtl-connector");
 
       if (span) {
-        span.style.top = p.startPct + "%";
-        span.style.height = Math.max(p.endPct - p.startPct, 1.1) + "%";
+        span.style.top = p.topPct + "%";
+        span.style.height = Math.max(p.bottomPct - p.topPct, 1.1) + "%";
       }
-      if (startNode) startNode.style.top = p.startPct + "%";
-      if (endNode) endNode.style.top = p.endPct + "%";
+      // `endNode` sits at top of interval (`topPct`), `startNode` sits at bottom of interval (`bottomPct`)
+      if (endNode) endNode.style.top = p.topPct + "%";
+      if (startNode) startNode.style.top = p.bottomPct + "%";
 
-      var cardTopPct = (p.centerPx / actualInnerH) * 100;
+      var cardTopPct = (p.centerPx / finalInnerH) * 100;
       item.style.setProperty("--card-top", cardTopPct + "%");
       if (connector) connector.style.top = cardTopPct + "%";
     });
 
-    renderUniqueMonths(root, items, from, to, actualInnerH, yearPxs);
+    renderUniqueMonths(root, items, from, to, finalInnerH, yearPxs);
     sizeConnectors(items);
   }
 
@@ -171,8 +180,9 @@
         stamps.push(ym);
       });
     });
+    // Sort descending by month so top-to-bottom `px` increases monotonically
     stamps.sort(function (a, b) {
-      return monthIndex(a) - monthIndex(b);
+      return monthIndex(b) - monthIndex(a);
     });
 
     var lastPx = -999;
@@ -211,6 +221,7 @@
 
   function layoutCompactTimeline(root) {
     root.style.minHeight = "";
+    setLayerHeight(root, "", "");
     var items = Array.prototype.slice.call(root.querySelectorAll(".vtl-item"));
     items.forEach(function (item) {
       item.removeAttribute("data-lane");
@@ -262,22 +273,28 @@
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var activeAnims = [];
 
-    toggleBtn.addEventListener("click", function () {
+    function cancelActive() {
       activeAnims.forEach(function (a) {
         try { a.cancel(); } catch (_) {}
       });
       activeAnims = [];
+      root.style.overflow = "";
+      root.classList.remove("is-animating");
+    }
 
-      var cards = Array.prototype.slice.call(root.querySelectorAll(".vtl-card"));
+    toggleBtn.addEventListener("click", function () {
+      cancelActive();
+
+      var items = Array.prototype.slice.call(root.querySelectorAll(".vtl-item"));
+      var cards = items.map(function (it) { return it.querySelector(".vtl-card"); });
       cards.forEach(function (c) {
-        if (c.classList.contains("reveal") && !c.classList.contains("is-in")) {
+        if (c && c.classList.contains("reveal") && !c.classList.contains("is-in")) {
           c.classList.add("is-in");
         }
       });
 
       var expanding = root.classList.contains("is-compact");
       var firstHeight = root.offsetHeight;
-      var prevBtnTop = toggleBtn.getBoundingClientRect().top;
       var firstRects = cards.map(function (c) { return c.getBoundingClientRect(); });
 
       root.classList.add("is-animating");
@@ -289,38 +306,52 @@
       layoutAllTimelines();
 
       if (reduceMotion || !("animate" in root)) {
-        if (!expanding && toggleBtn.getBoundingClientRect().top < 80) {
-          var jumpY = Math.max(0, window.scrollY + toggleBtn.getBoundingClientRect().top - prevBtnTop);
-          window.scrollTo({ top: jumpY, behavior: "instant" });
-        }
         root.classList.remove("is-animating");
         return;
       }
 
+      // Measure final target positions BEFORE starting height animation on `root`
       var lastHeight = root.offsetHeight;
+      var lastRects = cards.map(function (c) { return c.getBoundingClientRect(); });
+
+      var easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+      var dur = 780;
+
+      root.style.overflow = "visible";
       var hAnim = root.animate(
         [
           { height: firstHeight + "px", minHeight: "0px" },
           { height: lastHeight + "px", minHeight: "0px" }
         ],
-        { duration: 540, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        { duration: dur, easing: easing }
       );
       activeAnims.push(hAnim);
 
       cards.forEach(function (card, idx) {
         var f = firstRects[idx];
-        var l = card.getBoundingClientRect();
-        var dx = (f.left + f.width / 2) - (l.left + l.width / 2);
+        var l = lastRects[idx];
+        var item = items[idx];
+        // When expanding into `.vtl-left`, `.vtl-card` is `right:`-anchored (`left: auto`),
+        // so changing width from `l.width` to `f.width` grows leftward from `l.right`.
+        var rightAnchored = expanding && item.classList.contains("vtl-left");
+        var dx = rightAnchored ? (f.right - l.right) : (f.left - l.left);
         var dy = (f.top + f.height / 2) - (l.top + l.height / 2);
+
         var cAnim = card.animate(
           [
-            { translate: dx.toFixed(1) + "px " + dy.toFixed(1) + "px", opacity: 0.9 },
-            { translate: "0px 0px", opacity: 1 }
+            {
+              width: f.width.toFixed(1) + "px",
+              translate: dx.toFixed(1) + "px " + dy.toFixed(1) + "px"
+            },
+            {
+              width: l.width.toFixed(1) + "px",
+              translate: "0px 0px"
+            }
           ],
           {
-            duration: 520,
-            delay: idx * 30,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: dur,
+            delay: idx * 40,
+            easing: easing,
             fill: "both"
           }
         );
@@ -331,15 +362,15 @@
       });
 
       var decors = Array.prototype.slice.call(
-        root.querySelectorAll(".vtl-years, .vtl-months, .vtl-span, .vtl-node, .vtl-connector")
+        root.querySelectorAll(".vtl-spine, .vtl-years, .vtl-months, .vtl-span, .vtl-node, .vtl-connector")
       );
       decors.forEach(function (el) {
         if (window.getComputedStyle(el).display === "none") return;
         var dAnim = el.animate(
           [{ opacity: 0 }, { opacity: 1 }],
           {
-            duration: 340,
-            delay: expanding ? 140 : 40,
+            duration: 460,
+            delay: expanding ? 240 : 120,
             easing: "ease-out",
             fill: "both"
           }
@@ -351,9 +382,10 @@
       });
 
       hAnim.onfinish = function () {
+        root.style.overflow = "";
         root.classList.remove("is-animating");
         if (expanding) {
-          sizeConnectors(Array.prototype.slice.call(root.querySelectorAll(".vtl-item")));
+          sizeConnectors(items);
         }
       };
     });
