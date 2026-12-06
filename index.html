@@ -54,9 +54,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css?v=33">
+  <link rel="stylesheet" href="styles.css?v=34">
   <script src="js/hidebib.js?v=3" defer></script>
-  <script src="js/timeline.js?v=3" defer></script>
+  <script src="js/timeline.js?v=4" defer></script>
   <script src="js/reveal.js?v=1" defer></script>
   <script src="js/sections.js?v=8" defer></script>
 </head>
@@ -571,11 +571,11 @@
       <div class="section-bar">
         <h2 class="section-heading" id="experience-heading"><a class="section-anchor" href="#experience">Research Experience</a></h2>
       </div>
-      <div class="vtl-headers" aria-hidden="true">
+      <div class="vtl-headers is-hidden" aria-hidden="true">
         <div class="vtl-head vtl-head-left"><span class="vtl-head-pill">Research Assistant</span></div>
         <div class="vtl-head vtl-head-right"><span class="vtl-head-pill">Research Intern</span></div>
       </div>
-      <div class="vtl" data-layout="chrono" data-from="2023-07" data-to="2026-12">
+      <div class="vtl is-compact" data-layout="chrono" data-from="2023-07" data-to="2026-12">
         <div class="vtl-spine" aria-hidden="true"></div>
         <div class="vtl-years" aria-hidden="true">
           <span class="vtl-year" data-ym="2024-01">2024</span>
@@ -655,6 +655,9 @@
             </div>
           </li>
         </ol>
+      </div>
+      <div class="proj-more-wrap vtl-more-wrap">
+        <button type="button" class="proj-more-btn" id="experience-toggle-more" aria-expanded="false">Expand full timeline</button>
       </div>
     </section>
 

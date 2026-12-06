@@ -209,26 +209,153 @@
     });
   }
 
+  function layoutCompactTimeline(root) {
+    root.style.minHeight = "";
+    var items = Array.prototype.slice.call(root.querySelectorAll(".vtl-item"));
+    items.forEach(function (item) {
+      item.removeAttribute("data-lane");
+      item.style.top = "";
+      item.style.removeProperty("--card-top");
+      var span = item.querySelector(".vtl-span");
+      var startNode = item.querySelector(".vtl-node-start");
+      var endNode = item.querySelector(".vtl-node-end");
+      var connector = item.querySelector(".vtl-connector");
+      var card = item.querySelector(".vtl-card");
+      if (span) {
+        span.style.top = "";
+        span.style.height = "";
+        span.style.zIndex = "";
+      }
+      if (startNode) startNode.style.top = "";
+      if (endNode) endNode.style.top = "";
+      if (connector) {
+        connector.style.width = "";
+        connector.style.top = "";
+      }
+      if (card) {
+        var anchorY = card.offsetTop + Math.min(35, Math.round(card.offsetHeight / 2));
+        item.style.setProperty("--compact-node-y", anchorY + "px");
+      }
+    });
+  }
+
   function layoutAllTimelines() {
     var roots = document.querySelectorAll(".vtl[data-layout='chrono']");
     var isMobile = window.matchMedia("(max-width: 820px)").matches;
     roots.forEach(function (root) {
-      var items = root.querySelectorAll(".vtl-item");
-      if (isMobile) {
-        root.style.minHeight = "";
-        items.forEach(function (item) {
-          item.removeAttribute("data-lane");
-          item.style.top = "";
-          item.style.removeProperty("--card-top");
-          var connector = item.querySelector(".vtl-connector");
-          if (connector) {
-            connector.style.width = "";
-            connector.style.top = "";
-          }
-        });
+      if (isMobile || root.classList.contains("is-compact")) {
+        layoutCompactTimeline(root);
         return;
       }
       layoutChronoTimeline(root);
+    });
+  }
+
+  function initTimelineToggle() {
+    var section = document.getElementById("experience");
+    var toggleBtn = document.getElementById("experience-toggle-more");
+    if (!section || !toggleBtn) return;
+    var root = section.querySelector(".vtl[data-layout='chrono']");
+    var headers = section.querySelector(".vtl-headers");
+    if (!root) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var activeAnims = [];
+
+    toggleBtn.addEventListener("click", function () {
+      activeAnims.forEach(function (a) {
+        try { a.cancel(); } catch (_) {}
+      });
+      activeAnims = [];
+
+      var cards = Array.prototype.slice.call(root.querySelectorAll(".vtl-card"));
+      cards.forEach(function (c) {
+        if (c.classList.contains("reveal") && !c.classList.contains("is-in")) {
+          c.classList.add("is-in");
+        }
+      });
+
+      var expanding = root.classList.contains("is-compact");
+      var firstHeight = root.offsetHeight;
+      var prevBtnTop = toggleBtn.getBoundingClientRect().top;
+      var firstRects = cards.map(function (c) { return c.getBoundingClientRect(); });
+
+      root.classList.add("is-animating");
+      root.classList.toggle("is-compact", !expanding);
+      if (headers) headers.classList.toggle("is-hidden", !expanding);
+      toggleBtn.setAttribute("aria-expanded", expanding ? "true" : "false");
+      toggleBtn.textContent = expanding ? "Collapse timeline" : "Expand full timeline";
+
+      layoutAllTimelines();
+
+      if (reduceMotion || !("animate" in root)) {
+        if (!expanding && toggleBtn.getBoundingClientRect().top < 80) {
+          var jumpY = Math.max(0, window.scrollY + toggleBtn.getBoundingClientRect().top - prevBtnTop);
+          window.scrollTo({ top: jumpY, behavior: "instant" });
+        }
+        root.classList.remove("is-animating");
+        return;
+      }
+
+      var lastHeight = root.offsetHeight;
+      var hAnim = root.animate(
+        [
+          { height: firstHeight + "px", minHeight: "0px" },
+          { height: lastHeight + "px", minHeight: "0px" }
+        ],
+        { duration: 540, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+      activeAnims.push(hAnim);
+
+      cards.forEach(function (card, idx) {
+        var f = firstRects[idx];
+        var l = card.getBoundingClientRect();
+        var dx = (f.left + f.width / 2) - (l.left + l.width / 2);
+        var dy = (f.top + f.height / 2) - (l.top + l.height / 2);
+        var cAnim = card.animate(
+          [
+            { translate: dx.toFixed(1) + "px " + dy.toFixed(1) + "px", opacity: 0.9 },
+            { translate: "0px 0px", opacity: 1 }
+          ],
+          {
+            duration: 520,
+            delay: idx * 30,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "both"
+          }
+        );
+        cAnim.onfinish = function () {
+          try { cAnim.cancel(); } catch (_) {}
+        };
+        activeAnims.push(cAnim);
+      });
+
+      var decors = Array.prototype.slice.call(
+        root.querySelectorAll(".vtl-years, .vtl-months, .vtl-span, .vtl-node, .vtl-connector")
+      );
+      decors.forEach(function (el) {
+        if (window.getComputedStyle(el).display === "none") return;
+        var dAnim = el.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          {
+            duration: 340,
+            delay: expanding ? 140 : 40,
+            easing: "ease-out",
+            fill: "both"
+          }
+        );
+        dAnim.onfinish = function () {
+          try { dAnim.cancel(); } catch (_) {}
+        };
+        activeAnims.push(dAnim);
+      });
+
+      hAnim.onfinish = function () {
+        root.classList.remove("is-animating");
+        if (expanding) {
+          sizeConnectors(Array.prototype.slice.call(root.querySelectorAll(".vtl-item")));
+        }
+      };
     });
   }
 
@@ -238,7 +365,10 @@
     resizeTimer = window.setTimeout(layoutAllTimelines, 80);
   }
 
-  document.addEventListener("DOMContentLoaded", layoutAllTimelines);
+  document.addEventListener("DOMContentLoaded", function () {
+    layoutAllTimelines();
+    initTimelineToggle();
+  });
   window.addEventListener("load", layoutAllTimelines);
   window.addEventListener("resize", scheduleLayout);
   if (document.fonts && document.fonts.ready) {
