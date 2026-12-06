@@ -29,9 +29,18 @@
     var sectionBars = $$(".page-section > .section-bar");
     var navLinks = $$(".topnav-links a[href^='#']");
     var sections = $$(".page-section[id]");
+    var heroHeading = $(".page-heading");
+    var topnavBrand = $(".topnav-brand");
 
     function updateStickyState() {
       topnavH = syncTopnavHeight();
+      if (topnav) {
+        var scrolled = heroHeading
+          ? heroHeading.getBoundingClientRect().bottom <= topnavH + 4
+          : window.scrollY > 60;
+        topnav.classList.toggle("is-scrolled", scrolled);
+      }
+
       sectionBars.forEach(function (bar) {
         var sec = bar.parentElement;
         if (!sec) return;
@@ -43,12 +52,17 @@
 
       if (sections.length && navLinks.length) {
         var current = sections[0];
-        var threshold = topnavH + 42;
-        sections.forEach(function (sec) {
-          if (sec.getBoundingClientRect().top <= threshold) {
-            current = sec;
-          }
-        });
+        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom) {
+          current = sections[sections.length - 1];
+        } else {
+          var threshold = Math.max(topnavH + 64, window.innerHeight * 0.28);
+          sections.forEach(function (sec) {
+            if (sec.getBoundingClientRect().top <= threshold) {
+              current = sec;
+            }
+          });
+        }
         navLinks.forEach(function (a) {
           a.classList.toggle("is-active", !!current && a.getAttribute("href") === "#" + current.id);
         });
@@ -67,15 +81,30 @@
     window.addEventListener("resize", updateStickyState, { passive: true });
     updateStickyState();
 
-    // Clicking any section header anchor (including when sticky) scrolls smoothly back to that section top
-    $$(".section-anchor[href^='#']").forEach(function (anchor) {
+    if (topnavBrand) {
+      topnavBrand.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: reduceMotion ? "auto" : "smooth"
+        });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", "#bio");
+        }
+      });
+    }
+
+    // Clicking any section anchor or topnav link scrolls smoothly to section top
+    $$(".section-anchor[href^='#'], .topnav-links a[href^='#']").forEach(function (anchor) {
       anchor.addEventListener("click", function (ev) {
         var id = anchor.getAttribute("href").slice(1);
         var target = document.getElementById(id);
         if (!target) return;
         ev.preventDefault();
         var h = syncTopnavHeight();
-        var y = target.getBoundingClientRect().top + window.scrollY - (h + 10);
+        var y = (id === "bio" && anchor.closest(".topnav-links"))
+          ? 0
+          : target.getBoundingClientRect().top + window.scrollY - (h + 10);
         window.scrollTo({
           top: Math.max(0, y),
           behavior: reduceMotion ? "auto" : "smooth"

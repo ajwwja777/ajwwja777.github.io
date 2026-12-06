@@ -65,7 +65,7 @@ hr.divider {
   );
 }
 
-/* Slim Sticky Top Navigation (adapted from Shuai Zhou) */
+/* Slim Sticky Top Navigation (adapted from Shuai Zhou & Deepak Pathak) */
 .topnav {
   position: sticky;
   top: 0;
@@ -73,7 +73,12 @@ hr.divider {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid #e6e9ee;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.topnav.is-scrolled {
+  border-bottom-color: #e6e9ee;
 }
 
 .topnav-inner {
@@ -94,6 +99,19 @@ hr.divider {
   margin-right: auto;
 }
 
+.js .topnav-brand {
+  opacity: 0;
+  transform: translateY(5px);
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.15s ease;
+}
+
+.js .topnav.is-scrolled .topnav-brand {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
 .topnav-brand:hover,
 .topnav-brand:focus {
   color: var(--link);
@@ -102,25 +120,54 @@ hr.divider {
 .topnav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
+  gap: 4px 18px;
   align-items: center;
 }
 
 .topnav-links a {
+  position: relative;
+  padding: 4px 0;
   color: var(--muted);
   font-size: 14.5px;
   font-weight: 400;
-  transition: color 0.15s ease;
+  transition: color 0.2s ease;
+}
+
+.topnav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--link);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .topnav-links a:hover,
 .topnav-links a:focus {
-  color: var(--link);
+  color: var(--text);
 }
 
 .topnav-links a.is-active {
-  color: var(--text);
+  color: var(--link);
   font-weight: 600;
+}
+
+.topnav-links a.is-active::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topnav,
+  .js .topnav-brand,
+  .topnav-links a,
+  .topnav-links a::after {
+    transition: none;
+  }
 }
 
 #bio,
