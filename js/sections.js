@@ -56,7 +56,7 @@
         if (atBottom) {
           current = sections[sections.length - 1];
         } else {
-          var threshold = Math.max(topnavH + 64, window.innerHeight * 0.28);
+          var threshold = topnavH + 85;
           sections.forEach(function (sec) {
             if (sec.getBoundingClientRect().top <= threshold) {
               current = sec;
@@ -108,6 +108,9 @@
         window.scrollTo({
           top: Math.max(0, y),
           behavior: reduceMotion ? "auto" : "smooth"
+        });
+        navLinks.forEach(function (a) {
+          a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
         });
         if (window.history && window.history.replaceState) {
           window.history.replaceState(null, "", "#" + id);
