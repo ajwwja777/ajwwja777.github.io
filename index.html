@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script src="js/hidebib.js?v=3" defer></script>
   <script src="js/timeline.js?v=2" defer></script>
   <script src="js/reveal.js?v=1" defer></script>
@@ -183,6 +183,22 @@
     <section id="projects" aria-labelledby="projects-heading">
       <h2 class="section-heading" id="projects-heading">Selected Projects</h2>
       <div class="entry-list">
+        <article class="entry-row">
+          <div class="entry-media">
+            <video class="entry-media-sim" playsinline autoplay loop muted preload="auto" poster="media/cobot-real2sim-poster.jpg" aria-label="Cobot Magic Real-to-Sim multi-view parallel simulation preview">
+              <source src="media/cobot-real2sim-preview.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="entry-body">
+            <span class="item-heading">Cobot Magic Real-to-Sim Pipeline</span>
+            <p class="paper-links">
+              <span class="link-soon">demo (coming soon)</span> |
+              <span class="link-soon">code (coming soon)</span>
+            </p>
+            <p class="entry-summary">Built a Real-to-Sim pipeline for the dual-arm AgileX Cobot Magic platform, reconstructing aligned robot kinematics, multi-camera viewpoints, and manipulation scenes in simulation. Enables large-scale parallel policy learning and lays the simulation infrastructure for upcoming RUA and RDA (CLEO) workflows.</p>
+          </div>
+        </article>
+
         <article class="entry-row">
           <div class="entry-media">
             <a href="https://github.com/ajwwja777/rl-platform/blob/main/demo/franka_rl_demo.mp4" target="_blank" rel="noopener noreferrer">

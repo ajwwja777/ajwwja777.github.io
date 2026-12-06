@@ -306,6 +306,11 @@ section[id] {
   background: #0f1115;
 }
 
+.entry-media .entry-media-sim {
+  object-fit: contain;
+  background: #c8cac9;
+}
+
 .entry-media img.entry-media-diagram {
   object-fit: cover;
   background: #ffffff;
