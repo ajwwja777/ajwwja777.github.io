@@ -345,9 +345,83 @@
     });
   }
 
+  function initCollapsibleSection(opts) {
+    var section = document.getElementById(opts.sectionId);
+    var toggleBtn = document.getElementById(opts.buttonId);
+    if (!section || !toggleBtn) return;
+    var items = $$(opts.itemSelector, section);
+    if (!items.length) return;
+
+    var totalCount = items.length;
+    var selectedCount = items.filter(function (el) { return el.hasAttribute("data-selected"); }).length;
+    var hiddenCount = Math.max(0, totalCount - selectedCount);
+    var expanded = false;
+
+    function apply() {
+      items.forEach(function (el) {
+        var visible = expanded || el.hasAttribute("data-selected");
+        el.classList.toggle("is-filtered", !visible);
+        if (!visible) {
+          $$(".service-demo-panel", el).forEach(function (panel) {
+            if (!panel.hidden) {
+              panel.hidden = true;
+              var v = $("video", panel);
+              if (v && !v.paused) v.pause();
+            }
+          });
+          $$(".service-demo-btn[aria-expanded='true']", el).forEach(function (b) {
+            b.setAttribute("aria-expanded", "false");
+            var lbl = $(".service-demo-label", b);
+            if (lbl) lbl.textContent = "Preview";
+          });
+        }
+      });
+
+      if (hiddenCount === 0) {
+        toggleBtn.hidden = true;
+      } else {
+        toggleBtn.hidden = false;
+        toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+        toggleBtn.textContent = expanded
+          ? opts.collapseLabel(selectedCount)
+          : opts.expandLabel(totalCount, hiddenCount);
+      }
+      doc.classList.add(opts.readyClass);
+    }
+
+    toggleBtn.addEventListener("click", function () {
+      var collapsing = expanded;
+      var prevTop = collapsing ? toggleBtn.getBoundingClientRect().top : 0;
+      expanded = !expanded;
+      apply();
+      if (collapsing) {
+        var nextY = Math.max(0, window.scrollY + toggleBtn.getBoundingClientRect().top - prevTop);
+        window.scrollTo({ top: nextY, behavior: "instant" });
+      }
+    });
+
+    apply();
+  }
+
   function init() {
     initStickyAndNav();
     initProjectsFilter();
+    initCollapsibleSection({
+      sectionId: "news",
+      buttonId: "news-toggle-more",
+      itemSelector: ".news-list li",
+      readyClass: "news-ready",
+      expandLabel: function (total, hidden) { return "Show all " + total + " news (+" + hidden + " more)"; },
+      collapseLabel: function (sel) { return "Collapse to " + sel + " recent news"; }
+    });
+    initCollapsibleSection({
+      sectionId: "services",
+      buttonId: "services-toggle-more",
+      itemSelector: ".service-list .service-item",
+      readyClass: "services-ready",
+      expandLabel: function (total, hidden) { return "Show all " + total + " services (+" + hidden + " more)"; },
+      collapseLabel: function (sel) { return "Collapse to " + sel + " selected service" + (sel === 1 ? "" : "s"); }
+    });
     initServiceDemos();
   }
 

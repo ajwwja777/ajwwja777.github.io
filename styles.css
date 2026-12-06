@@ -517,7 +517,11 @@ section[id] {
 }
 
 .entry-row.is-filtered,
-.js:not(.projects-ready) #projects .entry-row:not([data-selected]) {
+.js:not(.projects-ready) #projects .entry-row:not([data-selected]),
+.news-list li.is-filtered,
+.js:not(.news-ready) #news .news-list li:not([data-selected]),
+.service-item.is-filtered,
+.js:not(.services-ready) #services .service-item:not([data-selected]) {
   display: none;
 }
 
@@ -525,6 +529,11 @@ section[id] {
   display: flex;
   justify-content: center;
   margin-top: 20px;
+}
+
+#news .proj-more-wrap,
+#services .proj-more-wrap {
+  margin-top: 16px;
 }
 
 .proj-more-btn {

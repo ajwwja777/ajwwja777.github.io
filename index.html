@@ -54,11 +54,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=33">
   <script src="js/hidebib.js?v=3" defer></script>
   <script src="js/timeline.js?v=3" defer></script>
   <script src="js/reveal.js?v=1" defer></script>
-  <script src="js/sections.js?v=7" defer></script>
+  <script src="js/sections.js?v=8" defer></script>
 </head>
 <body>
   <header class="topnav">
@@ -140,11 +140,14 @@
         <h2 class="section-heading" id="news-heading"><a class="section-anchor" href="#news">News</a></h2>
       </div>
       <ul class="news-list">
-        <li><span class="news-date">10/2026</span><span class="news-body">Our work <a href="https://yuhengna.github.io/EvoMem-VLA/">EvoMem-VLA</a> on state-evolution memory for long-horizon manipulation is released on <a href="https://arxiv.org/abs/2610.05418">arXiv</a>.</span></li>
-        <li><span class="news-date">08/2026</span><span class="news-body">Our paper <em>A Station-Free UAV–UGV System for Autonomous Last-Mile Delivery</em> is accepted by <strong>IEEE RCAR 2026</strong>!</span></li>
-        <li><span class="news-date">07/2026</span><span class="news-body">Joined the <a href="https://sites.google.com/view/haoangli/homepage">IRPN Lab</a> at HKUST (Guangzhou) as a Research Assistant, advised by Prof. Haoang Li.</span></li>
+        <li data-selected><span class="news-date">10/2026</span><span class="news-body">Our work <a href="https://yuhengna.github.io/EvoMem-VLA/">EvoMem-VLA</a> on state-evolution memory for long-horizon manipulation is released on <a href="https://arxiv.org/abs/2610.05418">arXiv</a>.</span></li>
+        <li data-selected><span class="news-date">08/2026</span><span class="news-body">Our paper <em>A Station-Free UAV–UGV System for Autonomous Last-Mile Delivery</em> is accepted by <strong>IEEE RCAR 2026</strong>!</span></li>
+        <li data-selected><span class="news-date">07/2026</span><span class="news-body">Joined the <a href="https://sites.google.com/view/haoangli/homepage">IRPN Lab</a> at HKUST (Guangzhou) as a Research Assistant, advised by Prof. Haoang Li.</span></li>
         <li><span class="news-date">06/2026</span><span class="news-body">Received B.Eng. in Computer Science from Xi’an University of Technology.</span></li>
       </ul>
+      <div class="proj-more-wrap">
+        <button type="button" class="proj-more-btn" id="news-toggle-more" aria-expanded="false">Show all 4 news (+1 more)</button>
+      </div>
     </section>
 
     <hr class="divider">
@@ -487,7 +490,7 @@
       </div>
 
       <div class="service-list">
-        <div class="service-item">
+        <div class="service-item" data-selected>
           <div class="service-row">
             <div class="service-lead">
               <span class="service-badge">Reviewer</span>
@@ -556,6 +559,9 @@
             <span class="service-year">2022, 2023</span>
           </div>
         </div>
+      </div>
+      <div class="proj-more-wrap">
+        <button type="button" class="proj-more-btn" id="services-toggle-more" aria-expanded="false">Show all 4 services (+3 more)</button>
       </div>
     </section>
 
