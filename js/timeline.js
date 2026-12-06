@@ -114,11 +114,22 @@
       yearPxs.push((pct / 100) * actualInnerH);
     });
 
-    // Z-order spans chronologically so overlapping durations stack neatly
+    // Assign non-overlapping lanes per side and z-order spans chronologically
     var ranked = items.slice().sort(function (a, b) {
       return monthIndex(a.getAttribute("data-start")) - monthIndex(b.getAttribute("data-start"));
     });
+    var laneEnds = { left: [], right: [] };
     ranked.forEach(function (item, i) {
+      var side = item.classList.contains("vtl-left") ? "left" : "right";
+      var sIdx = monthIndex(item.getAttribute("data-start"));
+      var eIdx = monthIndex(item.getAttribute("data-end"));
+      var ends = laneEnds[side];
+      var lane = 0;
+      while (lane < ends.length && ends[lane] > sIdx) {
+        lane++;
+      }
+      ends[lane] = eIdx;
+      item.setAttribute("data-lane", String(lane));
       var span = item.querySelector(".vtl-span");
       if (span) span.style.zIndex = String(2 + i);
     });
@@ -206,6 +217,7 @@
       if (isMobile) {
         root.style.minHeight = "";
         items.forEach(function (item) {
+          item.removeAttribute("data-lane");
           item.style.top = "";
           item.style.removeProperty("--card-top");
           var connector = item.querySelector(".vtl-connector");
