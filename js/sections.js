@@ -311,9 +311,34 @@
     applyFilter({ fromUser: false });
   }
 
+  function initServiceDemos() {
+    var btns = $$(".service-demo-btn[aria-controls]");
+    if (!btns.length) return;
+    btns.forEach(function (btn) {
+      var id = btn.getAttribute("aria-controls");
+      var panel = id ? document.getElementById(id) : null;
+      if (!panel) return;
+      var video = $("video", panel);
+      btn.addEventListener("click", function () {
+        var opening = panel.hidden;
+        panel.hidden = !opening;
+        btn.setAttribute("aria-expanded", opening ? "true" : "false");
+        if (video) {
+          if (opening && !reduceMotion) {
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
+          } else if (!opening && !video.paused) {
+            video.pause();
+          }
+        }
+      });
+    });
+  }
+
   function init() {
     initStickyAndNav();
     initProjectsFilter();
+    initServiceDemos();
   }
 
   if (document.readyState === "loading") {

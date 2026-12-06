@@ -54,11 +54,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=26">
   <script src="js/hidebib.js?v=3" defer></script>
   <script src="js/timeline.js?v=2" defer></script>
   <script src="js/reveal.js?v=1" defer></script>
-  <script src="js/sections.js?v=5" defer></script>
+  <script src="js/sections.js?v=6" defer></script>
 </head>
 <body>
   <header class="topnav">
@@ -339,6 +339,21 @@
 
         <article class="entry-row">
           <div class="entry-media">
+            <a href="https://github.com/ajwwja777/franka-web">
+              <img class="entry-media-contain-dark" src="media/franka-web-preview.jpg" alt="Franka Web Console Rust web interface and action telemetry preview">
+            </a>
+          </div>
+          <div class="entry-body">
+            <a class="item-heading" href="https://github.com/ajwwja777/franka-web">Franka Web Console (Rust)</a>
+            <p class="paper-links">
+              <a href="https://github.com/ajwwja777/franka-web">code</a>
+            </p>
+            <p class="entry-summary">Built a Rust web console and CLI (axum + tokio) for Franka Research 3 robots, unifying Conda environment switching, pre-capture setup, and Franka-Teleop / OpenPI policy execution in real time.</p>
+          </div>
+        </article>
+
+        <article class="entry-row">
+          <div class="entry-media">
             <a href="media/gnn-branching-preview.mp4" target="_blank" rel="noopener noreferrer">
               <video playsinline autoplay loop muted preload="auto" poster="media/gnn-branching-poster.jpg" aria-label="Animated overview of GNN-based branching policy for alpha-beta-CROWN">
                 <source src="media/gnn-branching-preview.mp4" type="video/mp4">
@@ -385,57 +400,7 @@
               <a href="https://github.com/ajwwja777/icCNN">code (icCNN)</a> |
               <a href="https://github.com/ajwwja777/GAN">code (GAN)</a>
             </p>
-            <p class="entry-summary">Reproduced digit-recognition CNNs and post-hoc explanation baselines (LIME, CEM, GSM), analyzed compositional icCNN filter activations via t-SNE, and ran early exploratory experiments combining GAN generation with interpretable feature maps.</p>
-          </div>
-        </article>
-
-        <article class="entry-row">
-          <div class="entry-media">
-            <a href="https://www.bilibili.com/video/BV1sZ6yYVE8K/" target="_blank" rel="noopener noreferrer">
-              <img class="entry-media-diagram" src="media/campus-network.jpg" alt="Cisco Packet Tracer campus network multi-router topology">
-            </a>
-          </div>
-          <div class="entry-body">
-            <span class="item-heading">Campus Network Topology &amp; Multi-Service Architecture</span>
-            <p class="paper-links">
-              <a href="https://www.bilibili.com/video/BV1sZ6yYVE8K/" target="_blank" rel="noopener noreferrer">walkthrough</a>
-            </p>
-            <p class="entry-summary">Designed multi-router enterprise and campus topologies in Cisco Packet Tracer with VLAN trunking, inter-VLAN routing, DHCP, DNS, FTP, web servers, and wireless AP connectivity.</p>
-          </div>
-        </article>
-
-        <article class="entry-row">
-          <div class="entry-media">
-            <img class="entry-media-contain" src="media/mysql-inventory.jpg" alt="Python Tkinter and MySQL inventory and sales management GUI">
-          </div>
-          <div class="entry-body">
-            <span class="item-heading">MySQL Inventory &amp; Sales Management System</span>
-            <p class="entry-summary">Built a Python/Tkinter desktop application backed by a relational MySQL database (PyMySQL) supporting inventory queries, restocking, sales checkout, and transaction history logging.</p>
-          </div>
-        </article>
-
-        <article class="entry-row">
-          <div class="entry-media">
-            <a href="https://www.bilibili.com/video/BV11XJnzKEzn/" target="_blank" rel="noopener noreferrer">
-              <img class="entry-media-contain-dark" src="media/assembly-interfacing.jpg" alt="8253 programmable timer schematic and IA-32 initialization notes">
-            </a>
-          </div>
-          <div class="entry-body">
-            <span class="item-heading">x86 Assembly &amp; Hardware Interfacing (8253 / 8255)</span>
-            <p class="paper-links">
-              <a href="https://www.bilibili.com/video/BV11XJnzKEzn/" target="_blank" rel="noopener noreferrer">lecture</a>
-            </p>
-            <p class="entry-summary">Implemented IA-32 assembly routines and 8253 timer / 8255 PPI interfacing designs covering 74LS138 port address decoding, control-word configuration, and periodic waveform generation.</p>
-          </div>
-        </article>
-
-        <article class="entry-row">
-          <div class="entry-media">
-            <img class="entry-media-contain-dark" src="media/train-ticket-cli.jpg" alt="Terminal preview of the C Train Ticket Management System">
-          </div>
-          <div class="entry-body">
-            <span class="item-heading">Train Ticket Management System (C)</span>
-            <p class="entry-summary">Developed a terminal railway ticketing system in C featuring linked-list user and train records, stack-based booking and refund history, seat-array tracking, and file persistence.</p>
+            <p class="entry-summary">Explored model interpretability at RAI Lab (XAUT) across LIME, CEM, GSM, and compositional icCNN filter activations, analyzing high-level feature clusters via t-SNE and prototyping GAN-driven feature disentanglement.</p>
           </div>
         </article>
 
@@ -475,6 +440,51 @@
               <a href="https://cs61a.org/" target="_blank" rel="noopener noreferrer">course</a>
             </p>
             <p class="entry-summary">Implemented Python course projects including the Hog dice game, Ants Vs. SomeBees tower defense, and the Cats typing/autocorrect engine.</p>
+          </div>
+        </article>
+
+        <article class="entry-row">
+          <div class="entry-media">
+            <a href="https://github.com/ajwwja777/codex-notify">
+              <img class="entry-media-contain" src="media/codex-notify-preview.jpg" alt="Codex Notify Windows tray app and mobile push notification workflow">
+            </a>
+          </div>
+          <div class="entry-body">
+            <a class="item-heading" href="https://github.com/ajwwja777/codex-notify">Codex Notify</a>
+            <p class="paper-links">
+              <a href="https://github.com/ajwwja777/codex-notify">code</a>
+            </p>
+            <p class="entry-summary">Built a lightweight Windows tray utility that monitors Codex CLI and VS Code agent turn completions and delivers instant mobile summaries via pushplus.</p>
+          </div>
+        </article>
+
+        <article class="entry-row">
+          <div class="entry-media">
+            <a href="https://github.com/ajwwja777/mysql-inventory-system">
+              <img class="entry-media-contain" src="media/mysql-inventory.jpg" alt="Python Tkinter and MySQL inventory and sales management GUI">
+            </a>
+          </div>
+          <div class="entry-body">
+            <a class="item-heading" href="https://github.com/ajwwja777/mysql-inventory-system">MySQL Inventory &amp; Sales Management System</a>
+            <p class="paper-links">
+              <a href="https://github.com/ajwwja777/mysql-inventory-system">code</a>
+            </p>
+            <p class="entry-summary">Built a Python/Tkinter desktop application backed by a relational MySQL database supporting inventory queries, restocking, sales checkout, and transaction history logging.</p>
+          </div>
+        </article>
+
+        <article class="entry-row">
+          <div class="entry-media">
+            <a href="https://github.com/ajwwja777/train-ticket-system-c">
+              <img class="entry-media-contain-dark" src="media/train-ticket-cli.jpg" alt="Terminal preview of the C Train Ticket Management System">
+            </a>
+          </div>
+          <div class="entry-body">
+            <a class="item-heading" href="https://github.com/ajwwja777/train-ticket-system-c">Train Ticket Management System (C)</a>
+            <p class="paper-links">
+              <a href="https://github.com/ajwwja777/train-ticket-system-c">code</a>
+            </p>
+            <p class="entry-summary">Developed a terminal railway ticketing system in C featuring linked-list user and train records, stack-based booking and refund history, seat-array tracking, and file persistence.</p>
           </div>
         </article>
       </div>
@@ -585,33 +595,51 @@
         <span class="service-year">2027</span>
       </div>
 
-      <div class="service-ta-grid">
-        <a class="service-ta-card" href="https://www.bilibili.com/video/BV11XJnzKEzn/" target="_blank" rel="noopener noreferrer">
-          <div class="service-ta-media">
-            <img src="media/service-ta-asm.jpg" alt="Assembly Language and Interfacing TA lecture screenshot">
-            <span class="service-ta-pill">Bilibili Lecture · TA 2025</span>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="service-row">
+            <span class="service-badge service-badge-muted">Teaching Assistant</span>
+            <div class="service-info">
+              <strong>Assembly Language &amp; Interfacing</strong> <span class="service-dates">(2025)</span> — Recorded lab walkthroughs on IA-32 branching, array addressing, and 8255/8253 interfacing problems.
+            </div>
+            <button type="button" class="service-demo-btn" aria-expanded="false" aria-controls="ta-demo-asm">Demo</button>
           </div>
-          <div class="service-ta-body">
-            <strong class="service-ta-title">Assembly Language &amp; Interfacing</strong>
-            <span class="service-ta-desc">Recorded lab walkthroughs on IA-32 branching, array addressing, and 8255/8253 interfacing problems (2.4K+ views).</span>
+          <div id="ta-demo-asm" class="service-demo-panel" hidden>
+            <a class="service-demo-link" href="https://www.bilibili.com/video/BV11XJnzKEzn/" target="_blank" rel="noopener noreferrer">
+              <video playsinline autoplay loop muted preload="metadata" poster="media/ta-asm-poster.jpg" aria-label="Assembly Language and Interfacing TA lecture preview">
+                <source src="media/ta-asm-preview.mp4" type="video/mp4">
+              </video>
+              <span class="service-demo-badge">Bilibili</span>
+            </a>
           </div>
-        </a>
+        </div>
 
-        <a class="service-ta-card" href="https://www.bilibili.com/video/BV1sZ6yYVE8K/" target="_blank" rel="noopener noreferrer">
-          <div class="service-ta-media">
-            <img src="media/service-ta-net.jpg" alt="Computer Networks Packet Tracer topology and CLI walkthrough">
-            <span class="service-ta-pill">Bilibili Lecture · TA 2024</span>
+        <div class="service-item">
+          <div class="service-row">
+            <span class="service-badge service-badge-muted">Teaching Assistant</span>
+            <div class="service-info">
+              <strong>Computer Networks</strong> <span class="service-dates">(2024)</span> — Guided Packet Tracer multi-subnet topologies, VLAN trunking, static routing, and server labs.
+            </div>
+            <button type="button" class="service-demo-btn" aria-expanded="false" aria-controls="ta-demo-net">Demo</button>
           </div>
-          <div class="service-ta-body">
-            <strong class="service-ta-title">Computer Networks</strong>
-            <span class="service-ta-desc">Guided Packet Tracer topology setup, VLAN trunking, static routing, and server configuration labs.</span>
+          <div id="ta-demo-net" class="service-demo-panel" hidden>
+            <a class="service-demo-link" href="https://www.bilibili.com/video/BV1sZ6yYVE8K/" target="_blank" rel="noopener noreferrer">
+              <video playsinline autoplay loop muted preload="metadata" poster="media/ta-net-poster.jpg" aria-label="Computer Networks TA topology and CLI animation preview">
+                <source src="media/ta-net-preview.mp4" type="video/mp4">
+              </video>
+              <span class="service-demo-badge">Bilibili</span>
+            </a>
           </div>
-        </a>
-      </div>
+        </div>
 
-      <div class="service-extra">
-        <span class="service-badge service-badge-muted">Teaching Assistant</span>
-        <span><strong>Academic English</strong> (2022 – 2024) — Supported undergraduate technical reading and oral presentations at XAUT.</span>
+        <div class="service-item">
+          <div class="service-row">
+            <span class="service-badge service-badge-muted">Teaching Assistant</span>
+            <div class="service-info">
+              <strong>Academic English</strong> <span class="service-dates">(2022 – 2024)</span> — Supported undergraduate technical reading and oral presentations at XAUT.
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
