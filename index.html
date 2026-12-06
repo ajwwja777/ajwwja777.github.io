@@ -54,11 +54,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
   <script src="js/hidebib.js?v=3" defer></script>
   <script src="js/timeline.js?v=2" defer></script>
   <script src="js/reveal.js?v=1" defer></script>
-  <script src="js/sections.js?v=6" defer></script>
+  <script src="js/sections.js?v=7" defer></script>
 </head>
 <body>
   <header class="topnav">
@@ -267,6 +267,21 @@
           </div>
         </article>
 
+        <article class="entry-row">
+          <div class="entry-media">
+            <a href="https://github.com/ajwwja777/franka-web">
+              <img class="entry-media-contain" src="media/franka-web-preview.jpg?v=2" alt="Franka Web Console Rust web workbench preview">
+            </a>
+          </div>
+          <div class="entry-body">
+            <a class="item-heading" href="https://github.com/ajwwja777/franka-web">Franka Web Console (Rust)</a>
+            <p class="paper-links">
+              <a href="https://github.com/ajwwja777/franka-web">code</a>
+            </p>
+            <p class="entry-summary">Built a Rust web console and CLI (axum + tokio) for Franka Research 3 robots, unifying Conda environment switching, pre-capture setup, and Franka-Teleop / OpenPI policy execution in real time.</p>
+          </div>
+        </article>
+
         <article class="entry-row" data-selected>
           <div class="entry-media">
             <a href="https://github.com/ajwwja777/cobot-web">
@@ -334,21 +349,6 @@
               <a href="#projects" title="Code (coming soon)">code</a>
             </p>
             <p class="entry-summary">Built an end-to-end Cobot Magic pipeline from CAN/ROS bring-up and bimanual teleoperation to policy deployment, along with step-by-step operating docs and walkthrough demos for rapid lab onboarding.</p>
-          </div>
-        </article>
-
-        <article class="entry-row">
-          <div class="entry-media">
-            <a href="https://github.com/ajwwja777/franka-web">
-              <img class="entry-media-contain-dark" src="media/franka-web-preview.jpg" alt="Franka Web Console Rust web interface and action telemetry preview">
-            </a>
-          </div>
-          <div class="entry-body">
-            <a class="item-heading" href="https://github.com/ajwwja777/franka-web">Franka Web Console (Rust)</a>
-            <p class="paper-links">
-              <a href="https://github.com/ajwwja777/franka-web">code</a>
-            </p>
-            <p class="entry-summary">Built a Rust web console and CLI (axum + tokio) for Franka Research 3 robots, unifying Conda environment switching, pre-capture setup, and Franka-Teleop / OpenPI policy execution in real time.</p>
           </div>
         </article>
 
@@ -486,20 +486,25 @@
         <h2 class="section-heading" id="services-heading"><a class="section-anchor" href="#services">Services</a></h2>
       </div>
 
-      <div class="service-review-card">
-        <span class="service-badge">Reviewer</span>
-        <span class="service-venue"><strong><em>IEEE International Conference on Robotics and Automation (ICRA)</em></strong></span>
-        <span class="service-year">2027</span>
-      </div>
-
       <div class="service-list">
         <div class="service-item">
           <div class="service-row">
-            <span class="service-badge service-badge-muted">Teaching Assistant</span>
+            <span class="service-badge service-badge-accent">Reviewer</span>
             <div class="service-info">
-              <strong>Assembly Language &amp; Interfacing</strong> <span class="service-dates">(2025)</span> — Recorded lab walkthroughs on IA-32 branching, array addressing, and 8255/8253 interfacing problems.
+              <strong>ICRA</strong> — Peer reviewer for the IEEE International Conference on Robotics and Automation.
             </div>
-            <button type="button" class="service-demo-btn" aria-expanded="false" aria-controls="ta-demo-asm">Demo</button>
+            <span class="service-year">2027</span>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-row">
+            <span class="service-badge">Teaching Assistant</span>
+            <div class="service-info">
+              <strong>Assembly Language &amp; Interfacing</strong> — Recorded lab walkthroughs on IA-32 branching, array addressing, and 8255/8253 interfacing problems.
+              <button type="button" class="service-demo-btn" aria-expanded="false" aria-controls="ta-demo-asm"><svg class="service-demo-icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path fill="currentColor" d="M3 2.2v7.6L9.8 6z"/></svg><span class="service-demo-label">Preview</span></button>
+            </div>
+            <span class="service-year">2025</span>
           </div>
           <div id="ta-demo-asm" class="service-demo-panel" hidden>
             <a class="service-demo-link" href="https://www.bilibili.com/video/BV11XJnzKEzn/" target="_blank" rel="noopener noreferrer">
@@ -513,11 +518,12 @@
 
         <div class="service-item">
           <div class="service-row">
-            <span class="service-badge service-badge-muted">Teaching Assistant</span>
+            <span class="service-badge">Teaching Assistant</span>
             <div class="service-info">
-              <strong>Computer Networks</strong> <span class="service-dates">(2024)</span> — Guided Packet Tracer multi-subnet topologies, VLAN trunking, static routing, and server labs.
+              <strong>Computer Networks</strong> — Guided Packet Tracer multi-subnet topologies, VLAN trunking, static routing, and server labs.
+              <button type="button" class="service-demo-btn" aria-expanded="false" aria-controls="ta-demo-net"><svg class="service-demo-icon" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path fill="currentColor" d="M3 2.2v7.6L9.8 6z"/></svg><span class="service-demo-label">Preview</span></button>
             </div>
-            <button type="button" class="service-demo-btn" aria-expanded="false" aria-controls="ta-demo-net">Demo</button>
+            <span class="service-year">2024</span>
           </div>
           <div id="ta-demo-net" class="service-demo-panel" hidden>
             <a class="service-demo-link" href="https://www.bilibili.com/video/BV1sZ6yYVE8K/" target="_blank" rel="noopener noreferrer">
@@ -531,10 +537,11 @@
 
         <div class="service-item">
           <div class="service-row">
-            <span class="service-badge service-badge-muted">Teaching Assistant</span>
+            <span class="service-badge">Teaching Assistant</span>
             <div class="service-info">
-              <strong>Academic English</strong> <span class="service-dates">(2022 – 2024)</span> — Supported undergraduate technical reading and oral presentations at XAUT.
+              <strong>Academic English</strong> — Supported undergraduate technical reading and oral presentations at XAUT.
             </div>
+            <span class="service-year">2022 – 2024</span>
           </div>
         </div>
       </div>

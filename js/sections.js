@@ -8,12 +8,12 @@
 
   function syncTopnavHeight() {
     var topnav = $(".topnav");
-    if (!topnav) return 47;
-    var h = Math.ceil(topnav.getBoundingClientRect().height);
+    if (!topnav) return 46;
+    var h = Math.floor(topnav.getBoundingClientRect().height);
     if (h > 0) {
       doc.style.setProperty("--topnav-h", h + "px");
     }
-    return h || 47;
+    return h || 46;
   }
 
   function initStickyAndNav() {
@@ -48,7 +48,7 @@
         if (!sec) return;
         var br = bar.getBoundingClientRect();
         var sr = sec.getBoundingClientRect();
-        var stuck = br.top <= topnavH + 2 && sr.top < topnavH + 1 && sr.bottom > topnavH + bar.offsetHeight + 4;
+        var stuck = br.top <= topnavH + 1 && sr.top <= topnavH + 1 && sr.bottom > topnavH + bar.offsetHeight + 4;
         bar.classList.toggle("is-stuck", stuck);
       });
 
@@ -87,6 +87,12 @@
       });
     }, { passive: true });
     window.addEventListener("resize", updateStickyState, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        topnavH = syncTopnavHeight();
+        updateStickyState();
+      });
+    }
     updateStickyState();
 
     if (topnavBrand) {
@@ -117,7 +123,7 @@
         var h = syncTopnavHeight();
         var y = (id === "bio" && anchor.closest(".topnav-links"))
           ? 0
-          : target.getBoundingClientRect().top + window.scrollY - (h + 10);
+          : target.getBoundingClientRect().top + window.scrollY - (h - 1);
         window.scrollTo({
           top: Math.max(0, y),
           behavior: reduceMotion ? "auto" : "smooth"
@@ -172,7 +178,7 @@
 
     function scrollToProjectsTopIfBelow() {
       var h = syncTopnavHeight();
-      var top = section.getBoundingClientRect().top + window.scrollY - (h + 10);
+      var top = section.getBoundingClientRect().top + window.scrollY - (h - 1);
       if (window.scrollY > top + 20) {
         window.scrollTo({
           top: Math.max(0, top),
@@ -319,10 +325,14 @@
       var panel = id ? document.getElementById(id) : null;
       if (!panel) return;
       var video = $("video", panel);
+      var label = $(".service-demo-label", btn);
       btn.addEventListener("click", function () {
         var opening = panel.hidden;
         panel.hidden = !opening;
         btn.setAttribute("aria-expanded", opening ? "true" : "false");
+        if (label) {
+          label.textContent = opening ? "Hide preview" : "Preview";
+        }
         if (video) {
           if (opening && !reduceMotion) {
             var p = video.play();
