@@ -1371,6 +1371,12 @@ span.item-heading {
   color: var(--text);
 }
 
+.service-instructor {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .service-desc {
   margin: 0;
   font-size: 14px;
