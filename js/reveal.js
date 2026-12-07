@@ -6,7 +6,9 @@
 
   function initReveal() {
     var targets = Array.prototype.slice.call(
-      document.querySelectorAll(".entry-row, .vtl-card, .beyond-note")
+      document.querySelectorAll(
+        "#publications .entry-row:nth-child(n+3), #projects .entry-row, .vtl-card, .beyond-note"
+      )
     );
     if (!targets.length) return;
 
