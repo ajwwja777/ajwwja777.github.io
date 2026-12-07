@@ -523,22 +523,142 @@
       var id = btn.getAttribute("aria-controls");
       var panel = id ? document.getElementById(id) : null;
       if (!panel) return;
+      var linkCard = $(".service-demo-link", panel);
       var video = $("video", panel);
       var label = $(".service-demo-label", btn);
+      var runningAnims = [];
+
+      function stopRunning() {
+        runningAnims.forEach(function (a) {
+          try { a.cancel(); } catch (_) {}
+        });
+        runningAnims = [];
+        panel.style.overflow = "";
+      }
+
       btn.addEventListener("click", function () {
-        var opening = panel.hidden;
-        panel.hidden = !opening;
+        var opening = btn.getAttribute("aria-expanded") !== "true";
+        var midHeight = !panel.hidden ? panel.offsetHeight : 0;
+        stopRunning();
+
         btn.setAttribute("aria-expanded", opening ? "true" : "false");
         if (label) {
           label.textContent = opening ? "Hide preview" : "Preview";
         }
-        if (video) {
-          if (opening && !reduceMotion) {
-            var p = video.play();
-            if (p && p.catch) p.catch(function () {});
-          } else if (!opening && !video.paused) {
+
+        if (reduceMotion || !("animate" in panel)) {
+          panel.hidden = !opening;
+          if (video) {
+            if (opening) {
+              var p0 = video.play();
+              if (p0 && p0.catch) p0.catch(function () {});
+            } else if (!video.paused) {
+              video.pause();
+            }
+          }
+          return;
+        }
+
+        var easing = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+        if (opening) {
+          panel.hidden = false;
+          if (video) {
+            var p1 = video.play();
+            if (p1 && p1.catch) p1.catch(function () {});
+          }
+          var csOpen = window.getComputedStyle(panel);
+          var fullH = panel.offsetHeight;
+          var mtOpen = parseFloat(csOpen.marginTop) || 12;
+          var ptOpen = parseFloat(csOpen.paddingTop) || 12;
+          var borderColOpen = csOpen.borderTopColor;
+          var startRatio = fullH > 0 ? Math.min(1, midHeight / fullH) : 0;
+
+          panel.style.overflow = "hidden";
+          var pAnimOpen = panel.animate(
+            [
+              {
+                height: midHeight + "px",
+                marginTop: (mtOpen * startRatio).toFixed(1) + "px",
+                paddingTop: (ptOpen * startRatio).toFixed(1) + "px",
+                borderTopColor: startRatio > 0.2 ? borderColOpen : "transparent",
+                opacity: Math.max(0, startRatio)
+              },
+              {
+                height: fullH + "px",
+                marginTop: mtOpen + "px",
+                paddingTop: ptOpen + "px",
+                borderTopColor: borderColOpen,
+                opacity: 1
+              }
+            ],
+            { duration: 460, easing: easing }
+          );
+          runningAnims.push(pAnimOpen);
+
+          if (linkCard) {
+            var cAnimOpen = linkCard.animate(
+              [
+                { translate: "0px -8px", scale: "0.985" },
+                { translate: "0px 0px", scale: "1" }
+              ],
+              { duration: 460, easing: easing }
+            );
+            runningAnims.push(cAnimOpen);
+          }
+
+          pAnimOpen.onfinish = function () {
+            runningAnims = [];
+            panel.style.overflow = "";
+          };
+        } else {
+          if (video && !video.paused) {
             video.pause();
           }
+          var csClose = window.getComputedStyle(panel);
+          var startH = panel.offsetHeight;
+          var mtClose = parseFloat(csClose.marginTop) || 12;
+          var ptClose = parseFloat(csClose.paddingTop) || 12;
+          var borderColClose = csClose.borderTopColor;
+
+          panel.style.overflow = "hidden";
+          var pAnimClose = panel.animate(
+            [
+              {
+                height: startH + "px",
+                marginTop: mtClose + "px",
+                paddingTop: ptClose + "px",
+                borderTopColor: borderColClose,
+                opacity: 1
+              },
+              {
+                height: "0px",
+                marginTop: "0px",
+                paddingTop: "0px",
+                borderTopColor: "transparent",
+                opacity: 0
+              }
+            ],
+            { duration: 380, easing: easing }
+          );
+          runningAnims.push(pAnimClose);
+
+          if (linkCard) {
+            var cAnimClose = linkCard.animate(
+              [
+                { translate: "0px 0px", scale: "1" },
+                { translate: "0px -6px", scale: "0.985" }
+              ],
+              { duration: 360, easing: easing }
+            );
+            runningAnims.push(cAnimClose);
+          }
+
+          pAnimClose.onfinish = function () {
+            runningAnims = [];
+            panel.hidden = true;
+            panel.style.overflow = "";
+          };
         }
       });
     });
